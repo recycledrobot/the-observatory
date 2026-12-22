@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Gaming Observatory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GO<span>·</span></div>
+        <div><strong>GAMING</strong><small>OBSERVATORY</small></div>
+      </div>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="menu app-menu">
+        <a class="menu-item is-active" href="#overview" data-page="overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="menu-item" href="#library" data-page="library"><span class="nav-icon">▦</span> Game library</a>
+        <a class="menu-item" href="#sessions" data-page="sessions"><span class="nav-icon">◷</span> Play history</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-dot"></div>
+        <div><strong>LOCAL ARCHIVE</strong><small>Your data stays on this machine.</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="eyebrow" id="page-eyebrow">YOUR PERSONAL GAMING ARCHIVE</div>
+        <button class="button add-button" id="open-add-game">＋ Add a game</button>
+      </header>
+
+      <section class="page is-visible" id="page-overview">
+        <div class="page-heading">
+          <div><p class="kicker">THE BIG PICTURE</p><h1>Your observatory<span>.</span></h1><p class="muted">A little record of the worlds you've visited.</p></div>
+          <div class="today-chip" id="today-label"></div>
+        </div>
+
+        <div class="columns is-variable is-3 stats-row">
+          <div class="column"><div class="stat-card"><span class="stat-label">GAMES IN LIBRARY</span><strong id="stat-games">0</strong><small>All your games, in one place</small></div></div>
+          <div class="column"><div class="stat-card"><span class="stat-label">HOURS PLAYED</span><strong id="stat-hours">0<span class="stat-unit">h</span></strong><small>Your time in other worlds</small></div></div>
+          <div class="column"><div class="stat-card"><span class="stat-label">SESSIONS LOGGED</span><strong id="stat-sessions">0</strong><small>Every visit counts</small></div></div>
+          <div class="column"><div class="stat-card"><span class="stat-label">COMPLETED</span><strong id="stat-completed">0</strong><small>Stories seen through</small></div></div>
+        </div>
+
+        <div class="columns is-variable is-4 content-row">
+          <div class="column is-7">
+            <div class="section-head"><div><p class="kicker">ON THE GO</p><h2>Currently playing</h2></div><a href="#library" data-page="library" class="text-link">View library ↗</a></div>
+            <div id="playing-list" class="panel-card empty-state">Nothing on the go just yet. Add a game and set its status to Playing.</div>
+          </div>
+          <div class="column is-5">
+            <div class="section-head"><div><p class="kicker">RECENT ACTIVITY</p><h2>Last sessions</h2></div><a href="#sessions" data-page="sessions" class="text-link">Full history ↗</a></div>
+            <div id="recent-list" class="panel-card empty-state">Your logged sessions will show up here.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-heading"><div><p class="kicker">THE COLLECTION</p><h1>Game library<span>.</span></h1><p class="muted">Every game has a place in the archive.</p></div></div>
+        <div class="toolbar">
+          <input class="input search-input" id="game-search" type="search" placeholder="Search your games…">
+          <div class="select"><select id="status-filter"><option value="">All statuses</option><option>Playing</option><option>Backlog</option><option>Paused</option><option>Completed</option><option>Abandoned</option></select></div>
+        </div>
+        <div id="game-list" class="game-list"></div>
+      </section>
+
+      <section class="page" id="page-sessions">
+        <div class="page-heading"><div><p class="kicker">THE JOURNEY SO FAR</p><h1>Play history<span>.</span></h1><p class="muted">A log of the time you've spent playing.</p></div><button class="button add-button" id="open-add-session">＋ Log a session</button></div>
+        <div id="session-list" class="panel-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="game-modal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head"><div><p class="kicker">NEW ARRIVAL</p><p class="modal-card-title">Add a game</p></div><button class="delete close-modal" aria-label="close"></button></header>
+      <section class="modal-card-body">
+        <form id="game-form">
+          <div class="field"><label class="label">Game title</label><div class="control"><input class="input" name="title" required maxlength="120" placeholder="What are we playing?"></div></div>
+          <div class="columns">
+            <div class="column"><div class="field"><label class="label">Platform</label><div class="control"><input class="input" name="platform" placeholder="e.g. PS4, PC, Switch"></div></div></div>
+            <div class="column"><div class="field"><label class="label">Genre</label><div class="control"><input class="input" name="genre" placeholder="e.g. Puzzle, Adventure"></div></div></div>
+          </div>
+          <div class="field"><label class="label">Status</label><div class="control select is-fullwidth"><select name="status"><option>Backlog</option><option>Playing</option><option>Paused</option><option>Completed</option><option>Abandoned</option></select></div></div>
+          <div class="form-actions"><button type="button" class="button cancel-button close-modal">Cancel</button><button class="button add-button" type="submit">Add to library</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="session-modal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head"><div><p class="kicker">ADD TO THE LOG</p><p class="modal-card-title">Log a session</p></div><button class="delete close-modal" aria-label="close"></button></header>
+      <section class="modal-card-body">
+        <form id="session-form">
+          <div class="field"><label class="label">Game</label><div class="control select is-fullwidth"><select name="game_id" id="session-game" required></select></div></div>
+          <div class="columns">
+            <div class="column"><div class="field"><label class="label">Date played</label><input class="input" name="played_on" id="session-date" type="date" required></div></div>
+            <div class="column"><div class="field"><label class="label">Duration (minutes)</label><input class="input" name="duration_minutes" type="number" min="1" max="100000" required placeholder="90"></div></div>
+          </div>
+          <div class="field"><label class="label">Session notes <span class="optional">OPTIONAL</span></label><textarea class="textarea" name="notes" rows="3" placeholder="What happened? Any memorable moments?"></textarea></div>
+          <div class="form-actions"><button type="button" class="button cancel-button close-modal">Cancel</button><button class="button add-button" type="submit">Save session</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="detail-modal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head"><div><p class="kicker">YOUR RECORD</p><p class="modal-card-title" id="detail-title">Game details</p></div><button class="delete close-modal" aria-label="close"></button></header>
+      <section class="modal-card-body">
+        <form id="detail-form">
+          <input type="hidden" name="id">
+          <div class="columns">
+            <div class="column"><div class="field"><label class="label">Platform</label><input class="input" name="platform"></div></div>
+            <div class="column"><div class="field"><label class="label">Genre</label><input class="input" name="genre"></div></div>
+          </div>
+          <div class="columns">
+            <div class="column"><div class="field"><label class="label">Status</label><div class="control select is-fullwidth"><select name="status"><option>Backlog</option><option>Playing</option><option>Paused</option><option>Completed</option><option>Abandoned</option></select></div></div></div>
+            <div class="column"><div class="field"><label class="label">Rating <span class="optional">OUT OF 10</span></label><input class="input" name="rating" type="number" min="1" max="10" placeholder="Not rated"></div></div>
+          </div>
+          <div class="field"><label class="label">Your notes</label><textarea class="textarea" name="notes" rows="4" placeholder="Thoughts, memories, things worth remembering…"></textarea></div>
+          <div class="form-actions detail-actions"><button type="button" class="button delete-game-button" id="delete-game">Delete game</button><span class="form-spacer"></span><button type="button" class="button cancel-button close-modal">Close</button><button class="button add-button" type="submit">Save changes</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@ use chrono::Local;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
 use std::sync::Mutex;
-use tauri::State;
+use tauri::{Manager, State};
 
 struct AppState {
     db: Mutex<Connection>,

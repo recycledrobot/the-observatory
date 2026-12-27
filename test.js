@@ -14,6 +14,10 @@
 
   let timer = null;
 
+  const simulateEggClick = () => {
+    egg.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  };
+
   button.addEventListener('click', () => {
     if (timer !== null) {
       clearInterval(timer);
@@ -23,8 +27,8 @@
       return;
     }
 
-    egg.click();
-    timer = setInterval(() => egg.click(), 1200);
+    simulateEggClick();
+    timer = setInterval(simulateEggClick, 1200);
     button.textContent = 'AUTO PLAY: ON';
     button.setAttribute('aria-pressed', 'true');
   });

@@ -21,8 +21,6 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
 .rank{margin-top:5px;font-size:13px;font-weight:700}
 .progress{height:5px;margin-top:9px;overflow:hidden;border-radius:5px;background:#555}
 .progress-fill{height:100%;width:0;background:#e8d9b5;transition:width .15s linear}
-.auto{margin-top:10px;padding:6px 12px;border:1px solid #aaa;border-radius:5px;background:#555;color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer}
-.auto[aria-pressed="true"]{background:#8a542e;border-color:#e8b88f}
 </style>
 </head>
 <body>
@@ -30,7 +28,6 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
  <div class="click-count">CLICKS: <span id="clicks">0</span></div>
  <div class="rank" id="rank">EGG</div>
  <div class="progress"><div class="progress-fill" id="progress"></div></div>
- <button class="auto" id="auto" type="button" aria-pressed="false">AUTO PLAY: OFF</button>
 </div>
 <div class="stage">
 <svg class="egg" viewBox="0 0 200 260" role="button" aria-label="Train the egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +52,6 @@ const ranks=[
 ];
 let rattle=null;
 let clicks=0;
-let autoTimer=null;
 function updateTraining(){
  let level=0;
  for(let i=0;i<ranks.length;i++){if(clicks>=ranks[i].at)level=i;}
@@ -94,20 +90,13 @@ egg.addEventListener('click',train);
 egg.addEventListener('keydown',event=>{
  if(event.key==='Enter'||event.key===' '){event.preventDefault();train();}
 });
-const autoButton=document.querySelector('#auto');
-autoButton.addEventListener('click',()=>{
- if(autoTimer){
-  clearInterval(autoTimer);
-  autoTimer=null;
-  autoButton.textContent='AUTO PLAY: OFF';
-  autoButton.setAttribute('aria-pressed','false');
- }else{
-  train();
-  autoTimer=setInterval(train,1200);
-  autoButton.textContent='AUTO PLAY: ON';
-  autoButton.setAttribute('aria-pressed','true');
- }
-});
+</script>
+<script>
+if(new URLSearchParams(location.search).has('test')){
+ const testScript=document.createElement('script');
+ testScript.src='test.js';
+ document.body.appendChild(testScript);
+}
 </script>
 </body>
 </html>

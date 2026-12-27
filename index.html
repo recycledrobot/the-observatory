@@ -97,18 +97,27 @@ function updateTraining(){
 }
 function wobble(){
  if(rattle&&rattle.playState==='running')return;
+ const level=Number((egg.getAttribute('class').match(/level-(\\d)/)||[])[1]||0);
+ const settings=[
+  {duration:950,variation:250,angle:30,x:9,y:6},
+  {duration:750,variation:200,angle:25,x:7,y:5},
+  {duration:600,variation:150,angle:20,x:6,y:4},
+  {duration:450,variation:150,angle:15,x:4,y:3},
+  {duration:320,variation:130,angle:10,x:3,y:2},
+  {duration:220,variation:100,angle:5,x:1.5,y:1}
+ ][level];
  const frames=[{transform:'rotate(0deg) translate(0,0)'}];
  for(let i=0;i<15;i++){
   const progress=(i+1)/16;
   const fade=1-progress;
-  const angle=(Math.random()*2-1)*30*fade;
-  const x=(Math.random()*2-1)*9*fade;
-  const y=(Math.random()*2-1)*6*fade;
+  const angle=(Math.random()*2-1)*settings.angle*fade;
+  const x=(Math.random()*2-1)*settings.x*fade;
+  const y=(Math.random()*2-1)*settings.y*fade;
   frames.push({offset:progress,transform:'translate('+x+'px,'+y+'px) rotate('+angle+'deg)'});
  }
  frames.push({transform:'rotate(0deg) translate(0,0)'});
  egg.classList.add('is-rattling');
- rattle=egg.animate(frames,{duration:650+Math.random()*450,easing:'linear',iterations:1});
+ rattle=egg.animate(frames,{duration:settings.duration+Math.random()*settings.variation,easing:'linear',iterations:1});
  rattle.finished.then(()=>{
   egg.classList.remove('is-rattling');
   rattle=null;

@@ -12,6 +12,14 @@ body{display:grid;place-items:center;overflow:hidden;background:#151323;backgrou
 body::before{content:"";position:fixed;inset:-18%;pointer-events:none;opacity:.8;background:repeating-conic-gradient(from 12deg at 48% 52%,rgb(255 255 255 / .0) 0deg 8deg,rgb(255 255 255 / .055) 8.2deg 8.7deg,transparent 9deg 17deg);filter:blur(1px);transform:rotate(-13deg) scale(1.15)}
 body::after{content:"";position:fixed;width:75vmax;height:75vmax;left:-35vmax;top:-42vmax;border-radius:42% 58% 63% 37% / 48% 40% 60% 52%;background:linear-gradient(135deg,rgb(255 125 108 / .2),rgb(126 76 190 / .08) 55%,transparent);filter:blur(3px);pointer-events:none;transform:rotate(28deg)}
 .stage{position:relative;width:min(78vw,340px);height:min(78vh,410px);min-height:330px;display:grid;place-items:start center;isolation:isolate}
+@keyframes tripBackground{0%{transform:rotate(-13deg) scale(1.15);filter:hue-rotate(0deg) blur(1px)}50%{transform:rotate(22deg) scale(1.5);filter:hue-rotate(180deg) blur(3px)}100%{transform:rotate(347deg) scale(1.15);filter:hue-rotate(360deg) blur(1px)}}
+@keyframes tripGlow{0%{filter:hue-rotate(0deg) blur(3px);transform:rotate(28deg) scale(1)}50%{filter:hue-rotate(220deg) blur(18px);transform:rotate(190deg) scale(1.45)}100%{filter:hue-rotate(360deg) blur(3px);transform:rotate(388deg) scale(1)}}
+@keyframes tripPlatform{0%{filter:hue-rotate(0deg);transform:translateX(-50%) rotate(-7deg) scale(1)}50%{filter:hue-rotate(180deg);transform:translateX(-50%) rotate(9deg) scale(1.13)}100%{filter:hue-rotate(360deg);transform:translateX(-50%) rotate(-7deg) scale(1)}}
+body.tripping::before{animation:tripBackground 1.7s ease-in-out both}
+body.tripping::after{animation:tripGlow 1.7s ease-in-out both}
+body.tripping .stage::before{animation:tripPlatform 1.7s ease-in-out both}
+body.tripping .stage::after{animation:tripPlatform 1.7s ease-in-out reverse both}
+@media(prefers-reduced-motion:reduce){body.tripping::before,body.tripping::after,body.tripping .stage::before,body.tripping .stage::after{animation-duration:.01ms}}
 .stage::before{content:"";position:absolute;z-index:0;bottom:12px;left:50%;width:108%;height:88px;transform:translateX(-50%) rotate(-7deg);border:1px solid rgb(255 255 255 / .24);border-radius:38% 62% 27% 73% / 58% 39% 61% 42%;background:linear-gradient(130deg,#f0a17e 0%,#a85f86 27%,#596b91 64%,#3c9b9b 100%);box-shadow:0 30px 45px rgb(0 0 0 / .4),inset 0 7px 15px rgb(255 255 255 / .35)}
 .stage::after{content:"";position:absolute;z-index:1;bottom:59px;left:50%;width:78%;height:34px;transform:translateX(-50%) rotate(4deg);border:1px solid rgb(255 255 255 / .42);border-radius:63% 37% 54% 46% / 46% 58% 42% 54%;background:linear-gradient(100deg,#f2d5b5,#b4c8cb 48%,#7e8eb5);box-shadow:0 7px 16px rgb(0 0 0 / .3),inset 0 4px 8px rgb(255 255 255 / .6)}
 .egg{position:absolute;z-index:2;bottom:68px;width:min(54vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(0 0 0 / .25));-webkit-tap-highlight-color:transparent;outline:none}
@@ -37,8 +45,14 @@ body::after{content:"";position:fixed;width:75vmax;height:75vmax;left:-35vmax;to
 <script>
 const egg=document.querySelector('.egg');
 let rattle;
+let tripTimer;
 function wobble(){
  if(rattle&&rattle.playState==='running')return;
+ document.body.classList.remove('tripping');
+ void document.body.offsetWidth;
+ document.body.classList.add('tripping');
+ clearTimeout(tripTimer);
+ tripTimer=setTimeout(()=>document.body.classList.remove('tripping'),1750);
  const frames=[{transform:'rotate(0deg) translate(0,0)'}];
  const steps=Array.from({length:15},(_,i)=>{
   const progress=(i+1)/16,fade=1-progress;

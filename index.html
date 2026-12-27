@@ -8,9 +8,7 @@
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{width:100%;height:100%;margin:0}
-body{display:grid;place-items:center;overflow:hidden;background:#151323;background-image:conic-gradient(from 35deg at 70% 40%,#31234c,#174b56,#34264d,#7c3d55,#25203f,#31234c);background-size:100% 100%}
-body::before{content:"";position:fixed;inset:-18%;pointer-events:none;opacity:.8;background:repeating-conic-gradient(from 12deg at 48% 52%,rgb(255 255 255 / .0) 0deg 8deg,rgb(255 255 255 / .055) 8.2deg 8.7deg,transparent 9deg 17deg);transform:rotate(-13deg) scale(1.15)}
-body::after{content:"";position:fixed;width:75vmax;height:75vmax;left:-35vmax;top:-42vmax;border-radius:42% 58% 63% 37% / 48% 40% 60% 52%;background:linear-gradient(135deg,rgb(255 125 108 / .2),rgb(126 76 190 / .08) 55%,transparent);pointer-events:none;transform:rotate(28deg)}
+body{display:grid;place-items:center;overflow:hidden;background:#202020}
 .stage{position:relative;width:min(78vw,340px);height:min(78vh,410px);min-height:330px;display:grid;place-items:start center;isolation:isolate}
 .stage::before{animation:tripPlatform 1.2s ease-in-out both}
 body.tripping .stage::after{animation:tripPlatform 1.2s ease-in-out reverse both}
@@ -19,12 +17,10 @@ body.tripping .stage::after{animation:tripPlatform 1.2s ease-in-out reverse both
 .egg{position:absolute;z-index:2;bottom:68px;width:min(54vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(0 0 0 / .25));-webkit-tap-highlight-color:transparent;outline:none}
 .egg:focus,.egg:focus-visible{outline:none}
 .egg.is-rattling{pointer-events:none;cursor:default}
-.click-count{position:fixed;z-index:10;top:16px;right:16px;min-width:104px;padding:12px 16px;border:2px solid #e4d9ff;border-radius:8px;background:#302b46;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 3px 16px rgb(0 0 0 / .3)}
 @media(max-height:420px){.stage{transform:scale(.78)}}
 </style>
 </head>
 <body>
-<div class="click-count" aria-live="polite">CLICKS: <span id="clicks">0</span></div>
 <div class="stage">
 <svg class="egg" viewBox="0 0 200 260" role="img" aria-label="A single egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -57,14 +53,11 @@ function wobble(){
   rattle=null;
  });
 }
-let clicks=0;
 egg.addEventListener('click',()=>{
  if(rattle&&rattle.playState==='running')return;
- clicks++;
- document.querySelector('#clicks').textContent=clicks;
  wobble();
 });
-egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();clicks++;document.querySelector('#clicks').textContent=clicks;wobble();}});
+egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();wobble();}});
 </script>
 </body>
 </html>

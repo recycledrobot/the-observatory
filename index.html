@@ -11,6 +11,7 @@ html,body{width:100%;height:100%;margin:0}
 body{display:grid;place-items:center;overflow:hidden;background:#f3f0e8}
 .egg{width:min(34vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(54 43 25 / .12));-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:none}
 .egg:focus,.egg:focus-visible{outline:none}
+.egg.is-rattling{pointer-events:none;cursor:default}
 </style>
 </head>
 <body>
@@ -27,7 +28,7 @@ body{display:grid;place-items:center;overflow:hidden;background:#f3f0e8}
 const egg=document.querySelector('.egg');
 let rattle;
 function wobble(){
- if(rattle)rattle.cancel();
+ if(rattle&&rattle.playState==='running')return;
  const frames=[{transform:'rotate(0deg) translate(0,0)'}];
  const steps=Array.from({length:15},(_,i)=>{
   const progress=(i+1)/16,fade=1-progress;
@@ -37,10 +38,15 @@ function wobble(){
   return {offset:progress,transform:`translate(${x}px,${y}px) rotate(${angle}deg)`};
  });
  frames.push(...steps,{transform:'rotate(0deg) translate(0,0)'});
+ egg.classList.add('is-rattling');
  rattle=egg.animate(frames,{duration:650+Math.random()*450,easing:'linear',iterations:1});
+ rattle.finished.then(()=>{
+  egg.classList.remove('is-rattling');
+  rattle=null;
+ });
 }
 egg.addEventListener('click',wobble);
-egg.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();wobble();}});
+egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();wobble();}});
 </script>
 </body>
 </html>

@@ -9,60 +9,38 @@
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0}
 body{display:grid;place-items:center;overflow:hidden;background:#f3f0e8}
-.egg{
-  width:min(34vw,210px);
-  min-width:120px;
-  aspect-ratio: .76;
-  cursor:pointer;
-  transform-origin:50% 88%;
-  filter:drop-shadow(0 15px 12px rgb(54 43 25 / .12));
-  transition:transform .18s ease;
-  -webkit-tap-highlight-color:transparent;
-  user-select:none;
-}
-.egg:focus-visible{outline:2px solid #8a806d;outline-offset:12px;border-radius:50%}
-.egg.wobble{animation:wobble .65s ease}
-@keyframes wobble{
-  0%,100%{transform:rotate(0)}
-  15%{transform:rotate(11deg)}
-  30%{transform:rotate(-9deg)}
-  45%{transform:rotate(6deg)}
-  60%{transform:rotate(-3deg)}
-  75%{transform:rotate(1deg)}
-}
-@media(prefers-reduced-motion:reduce){.egg.wobble{animation:none;transform:rotate(4deg)}}
+.egg{width:min(34vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(54 43 25 / .12));-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:none}
+.egg:focus,.egg:focus-visible{outline:none}
 </style>
 </head>
 <body>
 <svg class="egg" viewBox="0 0 200 260" role="img" aria-label="A single egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="shell" cx="34%" cy="25%" r="78%">
-      <stop offset="0" stop-color="#fffef8"/>
-      <stop offset=".48" stop-color="#f5edda"/>
-      <stop offset=".82" stop-color="#e7d8b9"/>
-      <stop offset="1" stop-color="#cbb994"/>
-    </radialGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#fff" stop-opacity=".62"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-  <path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-  <path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
+<defs>
+<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
+<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
+<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
 </svg>
 <script>
 const egg=document.querySelector('.egg');
+let rattle;
 function wobble(){
-  egg.classList.remove('wobble');
-  void egg.getBoundingClientRect();
-  egg.classList.add('wobble');
+ if(rattle)rattle.cancel();
+ const frames=[{transform:'rotate(0deg) translate(0,0)'}];
+ const steps=Array.from({length:15},(_,i)=>{
+  const progress=(i+1)/16,fade=1-progress;
+  const angle=(Math.random()*2-1)*30*fade;
+  const x=(Math.random()*2-1)*9*fade;
+  const y=(Math.random()*2-1)*6*fade;
+  return {offset:progress,transform:`translate(${x}px,${y}px) rotate(${angle}deg)`};
+ });
+ frames.push(...steps,{transform:'rotate(0deg) translate(0,0)'});
+ rattle=egg.animate(frames,{duration:650+Math.random()*450,easing:'linear',iterations:1});
 }
 egg.addEventListener('click',wobble);
-egg.addEventListener('keydown',event=>{
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();wobble();}
-});
-egg.addEventListener('animationend',()=>egg.classList.remove('wobble'));
+egg.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();wobble();}});
 </script>
 </body>
 </html>

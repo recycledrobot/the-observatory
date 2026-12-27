@@ -18,9 +18,11 @@ body.tripping .stage::after{animation:tripPlatform 1.2s ease-in-out reverse both
 .egg:focus,.egg:focus-visible{outline:none}
 .egg.is-rattling{pointer-events:none;cursor:default}
 @media(max-height:420px){.stage{transform:scale(.78)}}
+.click-count{position:fixed;z-index:10;top:16px;right:16px;min-width:104px;padding:12px 16px;border:2px solid #e4d9ff;border-radius:8px;background:#302b46;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 3px 16px rgb(0 0 0 / .3)}
 </style>
 </head>
 <body>
+<div class="click-count" aria-live="polite">CLICKS: <span id="clicks">0</span></div>
 <div class="stage">
 <svg class="egg" viewBox="0 0 200 260" role="img" aria-label="A single egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -35,6 +37,7 @@ body.tripping .stage::after{animation:tripPlatform 1.2s ease-in-out reverse both
 <script>
 const egg=document.querySelector('.egg');
 let rattle;
+let clicks=0;
 function wobble(){
  if(rattle&&rattle.playState==='running')return;
  const frames=[{transform:'rotate(0deg) translate(0,0)'}];
@@ -55,9 +58,11 @@ function wobble(){
 }
 egg.addEventListener('click',()=>{
  if(rattle&&rattle.playState==='running')return;
+ clicks++;
+ document.querySelector('#clicks').textContent=clicks;
  wobble();
 });
-egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();wobble();}});
+egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();clicks++;document.querySelector('#clicks').textContent=clicks;wobble();}});
 </script>
 </body>
 </html>

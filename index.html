@@ -21,6 +21,12 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
 .rank{margin-top:5px;font-size:13px;font-weight:700}
 .progress{height:5px;margin-top:9px;overflow:hidden;border-radius:5px;background:#555}
 .progress-fill{height:100%;width:0;background:#e8d9b5;transition:width .15s linear}
+.egg #tough-upgrade,.egg #armour-upgrade,.egg #fighter-upgrade,.egg #warrior-upgrade,.egg #champion-upgrade{display:none}
+.egg.level-1 #tough-upgrade,.egg.level-2 #tough-upgrade,.egg.level-3 #tough-upgrade,.egg.level-4 #tough-upgrade,.egg.level-5 #tough-upgrade{display:block}
+.egg.level-2 #armour-upgrade,.egg.level-3 #armour-upgrade,.egg.level-4 #armour-upgrade,.egg.level-5 #armour-upgrade{display:block}
+.egg.level-3 #fighter-upgrade,.egg.level-4 #fighter-upgrade,.egg.level-5 #fighter-upgrade{display:block}
+.egg.level-4 #warrior-upgrade,.egg.level-5 #warrior-upgrade{display:block}
+.egg.level-5 #champion-upgrade{display:block}
 </style>
 </head>
 <body>
@@ -38,17 +44,44 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
 <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
 <path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
 <path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
+<g id="tough-upgrade">
+ <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
+ <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+</g>
+<g id="armour-upgrade">
+ <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
+ <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
+ <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
+ <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="fighter-upgrade" stroke="#302a27" stroke-width="5" stroke-linecap="round" fill="none">
+ <path d="M64 105L85 112M136 105L115 112"/>
+ <path d="M73 128Q82 137 91 128M109 128Q118 137 127 128" stroke-width="4"/>
+ <path d="M88 151Q100 159 112 151" stroke-width="3"/>
+</g>
+<g id="warrior-upgrade">
+ <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
+ <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
+ <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
+ <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="champion-upgrade">
+ <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
+ <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+</g>
 </svg>
 </div>
 <script>
 const egg=document.querySelector('.egg');
 const ranks=[
  {name:'EGG',at:0},
- {name:'WOBBLY EGG',at:10},
- {name:'TOUGH EGG',at:25},
- {name:'FIGHTING EGG',at:50},
+ {name:'HARDENED EGG',at:10},
+ {name:'ARMOURED EGG',at:25},
+ {name:'FIGHTER EGG',at:50},
  {name:'WARRIOR EGG',at:100},
- {name:'ULTIMATE EGG',at:200}
+ {name:'ARENA CHAMPION',at:200}
 ];
 let rattle=null;
 let clicks=0;
@@ -56,6 +89,8 @@ function updateTraining(){
  let level=0;
  for(let i=0;i<ranks.length;i++){if(clicks>=ranks[i].at)level=i;}
  document.querySelector('#rank').textContent=ranks[level].name;
+ egg.setAttribute('class','egg level-'+level);
+ egg.setAttribute('aria-label','Train the '+ranks[level].name.toLowerCase());
  const next=ranks[level+1];
  const fill=next?((clicks-ranks[level].at)/(next.at-ranks[level].at))*100:100;
  document.querySelector('#progress').style.width=Math.min(100,fill)+'%';

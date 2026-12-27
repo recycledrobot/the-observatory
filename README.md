@@ -1,44 +1,114 @@
 # An Egg
 
-## Game direction
+## Project direction
 
-A simple, daft egg-training game. Train one egg until it is tough enough to enter an arena and fight other eggs. The eventual goal is PvP egg fighting.
+**An Egg** is a simple, daft egg-training game with a clear long-term destination: a roster of increasingly formidable War Eggs, eventually ready to fight in an arena.
 
-The current game is only the training stage. Do not build the arena or PvP yet.
+The player starts with one ordinary egg and trains it through clicks. Training changes the egg's appearance and rank. The long-term ambition is player-versus-player (PvP) egg combat.
 
-## Core game
+The current project is the **single-egg training prototype**. The arena, battles, multiplayer and account systems are not part of the current build.
 
-- Keep the game focused on one egg and its stand.
-- Keep the click counter visible at all times. It is essential and must not be removed.
-- Clicking trains the egg and triggers its rattle.
-- The egg cannot be clicked again while its rattle animation is running.
-- The rattle becomes shorter and less forceful as the egg progresses, so higher-level eggs can be trained more quickly.
-- Keep the training stage and progress display visible.
-- Preserve the simple presentation. Do not add unrelated objects, characters, menus or mechanics.
+This README is the project plan and source of truth. Check it before making changes. Update it when a decision is agreed. Do not invent new features or change direction while implementing an unrelated task.
 
-## Training progression
+## Core principles
 
-The egg should visibly become tougher as it gains experience. Progression must change the egg itself, not just its name. It should remain recognisably the same egg throughout.
+- **KISS:** keep the game small, understandable and focused.
+- **One egg:** the training screen centres on the egg and its stand.
+- **Visible progression:** the egg itself must visibly change as it becomes more experienced. A rank label alone is not an upgrade.
+- **Consistent identity:** every stage remains recognisably the same egg, with an egg-shaped silhouette.
+- **Preserve existing work:** do not remove files, features, controls or behaviour unless explicitly instructed.
+- **Plan before building:** agree the purpose and behaviour of a feature before implementing it.
+- **No unrequested extras:** do not add menus, currencies, inventory, characters, combat systems or other mechanics without discussing and agreeing them first.
 
-| Clicks | Stage | Visual direction |
+## Current game
+
+The main screen currently contains:
+
+- One clickable egg on its stand.
+- A visible click counter.
+- A rank label and progress bar.
+- A rattle animation when the egg is trained.
+- A short input lock while the rattle animation is running.
+- Visual upgrades driven by the egg's training rank.
+
+The click counter is essential. **Never remove it.**
+
+The egg should remain unclickable while its training animation is active. The rattle should become shorter and more controlled at higher ranks, allowing training to feel quicker as the egg improves.
+
+## Training ranks and visual plan
+
+The rank thresholds are:
+
+| Clicks | Rank | Intended visual identity |
 |---:|---|---|
-| 0 | Egg | Ordinary, fragile-looking egg. |
-| 10 | Hardened Egg | Stronger shell outline and seam. |
-| 25 | Armoured Egg | Protective side plates and lower armour band. |
-| 50 | Fighter Egg | Fighting expression with eyes, pupils, eyebrows and a determined mouth. |
-| 100 | Warrior Egg | Reinforced armour, battle helmet and a fiercer expression. |
-| 200 | Arena Champion | Champion crest, decorative armour and a confident expression. |
+| 0 | Egg | Plain, fragile-looking recruit. No battle equipment. |
+| 10 | Hardened Egg | Toughened shell, visible shell reinforcement and early battle-worn details. |
+| 25 | Armoured Egg | Distinct metal protection, including fitted armour plates and a breastplate. |
+| 50 | Fighter Egg | A more aggressive fighting expression, heavier protection and a clear fighter identity. |
+| 100 | Warrior Egg | A proper warrior helmet and plume, substantial armour and a battle-ready appearance. |
+| 200 | Arena Champion | The most elaborate stage: champion-quality gold detailing, distinctive headgear and imposing equipment. |
 
-The face should sit neatly within the egg's outline. Facial features should remain visible and fit the egg at every upgraded stage.
+### Visual design rules
 
-## Testing
+- The egg remains the main character; do not turn it into a human-shaped soldier.
+- Keep the same basic egg proportions and recognisable shell through every rank.
+- Each rank must be a meaningful visual step, not simply the previous design with one tiny extra decoration.
+- Equipment must fit the egg's shape and be readable at the game's display size.
+- Use a coherent armour style across the stages, with increasing quality and detail.
+- Make the stages distinct enough that a player can recognise the rank from the artwork.
+- Facial features must fit within the egg and remain legible. Expressions should develop with the character's growing confidence.
+- The Arena Champion should feel like the culmination of the progression, not just the ordinary egg with a crown.
 
-- Keep automated play/testing separate from the normal game code.
-- The test system lives in `test.js`.
-- Load it only when the URL includes the `?test=1` query parameter.
+The six-stage showcase at `levels.html` should reflect the same visual designs used by the main game. It is a reference page, not a separate character-design system.
+
+## Development plan
+
+Work through these phases in order. Do not skip ahead to future game systems.
+
+### Phase 1 — Establish the training prototype
+
+- Keep the single egg, stand, click counter, rank and progress display working.
+- Keep the click-to-train interaction and animation lockout reliable.
+- Keep the rattle behaviour appropriate to each rank.
+- Keep the six agreed rank thresholds and names consistent.
+- Keep automated testing separate from normal player-facing code.
+
+### Phase 2 — Complete and review the War Egg designs
+
+- Treat the six ranks as one planned visual progression.
+- Make each stage visibly different and increasingly battle-ready.
+- Keep the artwork consistent between `index.html` and `levels.html`.
+- Review the designs at their actual display size, including smaller screens.
+- Fix visual problems without changing unrelated mechanics or removing existing features.
+
+### Phase 3 — Review the training experience
+
+Once the six designs are in place, review the complete training loop:
+- Is it obvious that clicking trains the egg?
+- Is the click count always visible?
+- Is progress to the next rank clear?
+- Does each rank-up feel noticeable?
+- Does the egg remain responsive without accepting clicks during its rattle?
+- Does the game remain simple and enjoyable?
+
+Only make changes that address an identified problem and have been agreed.
+
+### Phase 4 — Plan the arena separately
+
+The arena is a future project phase. Before building it, agree a separate design plan covering the battle concept, rules, player interaction, progression implications and technical approach.
+
+Do not start arena or PvP implementation just because the training prototype reaches its final rank.
+
+## Testing and autoplay
+
+Automated testing must remain separate from the normal game.
+
+- Test-only code lives in `test.js`.
+- It is loaded only when the URL includes `?test=1`.
 - Test mode adds an autoplay control to the information panel.
-- Normal players must not see the test controls.
-- Do not mix test-only functionality into the normal game logic.
+- Normal players must not see test controls.
+- Do not move test-only functionality into the main game logic.
+- Keep the test mode available as the game develops; do not remove it without explicit instruction.
 
 Test URL: https://recycledrobot.github.io/the-observatory/?test=1
 
@@ -46,18 +116,49 @@ Normal game URL: https://recycledrobot.github.io/the-observatory/
 
 ## Technical constraints
 
-- GitHub Pages static hosting.
+- Host: GitHub Pages.
 - Plain HTML, CSS and vanilla JavaScript.
 - No frameworks, build tools, server or database.
-- Keep the implementation simple (KISS).
-- Avoid restructuring or changing existing behaviour unless specifically requested.
+- Keep the implementation small and understandable.
+- Avoid unnecessary file or code restructuring.
+- Keep the test system separate from the player-facing game.
 
-## Non-negotiable preservation
+## File responsibilities
 
-**Never remove the click counter.** Preserve the egg, its stand, click-to-train interaction, stage progression, progress display and separate test system when making changes.
+| File | Responsibility |
+|---|---|
+| `index.html` | Main training game, egg artwork, counter, rank, progress and training interaction. |
+| `levels.html` | Showcase of the six agreed training stages, using the same visual direction as the game. |
+| `test.js` | Test-only autoplay controls, loaded through the `?test=1` query parameter. |
+| `README.md` | This plan: agreed direction, design rules, constraints and development order. |
 
-Do not remove or rewrite existing files or features unless explicitly asked. Make only the changes requested.
+Do not create additional files or move responsibilities between files without a reason and agreement.
 
-## Future direction
+## Preservation rules
 
-Once the training and visible upgrades work well, the game can grow towards an arena and PvP battles. Those features are future work, not part of the current build.
+These are non-negotiable:
+
+- Never remove the click counter.
+- Preserve the egg and stand.
+- Preserve click-to-train behaviour and the animation lockout.
+- Preserve rank progression and the progress display.
+- Preserve the separate autoplay test system.
+- Do not delete, replace or omit existing project files or features unless explicitly instructed.
+- Make only the changes requested. If a proposed change affects other behaviour, explain that before making it.
+
+## Current scope and out of scope
+
+**In scope now:** the single-egg training prototype, its six visual ranks, the stage showcase and reliable test autoplay.
+
+**Not in scope yet:** arena battles, PvP, multiplayer networking, accounts, inventories, currencies, equipment selection, breeding, egg collections or monetisation. These may be considered later, but none should be added without an agreed plan.
+
+## Working rule
+
+Before implementing a new feature or changing an existing system:
+
+1. Check this README and the current repository files.
+2. Confirm the change fits the agreed direction.
+3. Identify exactly which files and behaviours need changing.
+4. Preserve everything else.
+5. Update this README if the project plan or an agreed decision changes.
+6. Report exactly what changed; do not claim testing that has not been performed.

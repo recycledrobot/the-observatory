@@ -12,9 +12,11 @@ body{display:grid;place-items:center;overflow:hidden;background:#f3f0e8}
 .egg{width:min(34vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(54 43 25 / .12));-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:none}
 .egg:focus,.egg:focus-visible{outline:none}
 .egg.is-rattling{pointer-events:none;cursor:default}
+.click-count{position:fixed;top:18px;right:18px;padding:9px 13px;border:1px solid #d8cfbd;border-radius:6px;background:rgb(255 254 248 / .72);color:#766c59;font:14px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
+<div class="click-count" aria-live="polite">Clicks: <span id="clicks">0</span></div>
 <svg class="egg" viewBox="0 0 200 260" role="img" aria-label="A single egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
@@ -45,7 +47,13 @@ function wobble(){
   rattle=null;
  });
 }
-egg.addEventListener('click',wobble);
+let clicks=0;
+egg.addEventListener('click',()=>{
+ if(rattle&&rattle.playState==='running')return;
+ clicks++;
+ document.querySelector('#clicks').textContent=clicks;
+ wobble();
+});
 egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();wobble();}});
 </script>
 </body>

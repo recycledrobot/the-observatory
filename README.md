@@ -101,6 +101,38 @@ The arena is a future project phase. Before building it, agree a separate design
 
 Do not start arena or PvP implementation just because the training prototype reaches its final rank.
 
+## Development philosophy
+
+The ambition is to make **An Egg** a small game with a strong identity: a game people might initially discover because the idea is amusing, then become genuinely invested in as their egg grows into a formidable fighter.
+
+The goal is not to make a generic clicker with an egg pasted onto it. The training experience, artwork, animation, interface and progression should work together to give the game its own character and make time spent with an egg enjoyable.
+
+Use these principles to guide development:
+
+- **Think big, build small:** keep the long-term ambition in view, but deliver it in manageable, well-considered steps.
+- **Plan before coding:** decide what a change is for and agree its scope before implementation. Do not invent features along the way.
+- **Make quality matter:** give the artwork, animation, interface and mechanics proper attention.
+- **Keep it lean:** prefer straightforward HTML, CSS, SVG and vanilla JavaScript over unnecessary complexity.
+- **Protect what works:** preserve existing files, features and behaviour unless an explicit change is agreed.
+- **Be honest about progress:** distinguish implemented work from plans, and never claim something has been tested or verified unless it has.
+- **Challenge ideas constructively:** assess suggestions against the game's purpose and explain concerns rather than agreeing automatically.
+
+The central design question is:
+
+> **What would make somebody genuinely enjoy spending time with their egg?**
+
+Use that question to evaluate proposed changes. Do not assume the answer requires extra systems such as currencies, daily rewards, inventories or menus. Any new feature must first be discussed and agreed.
+
+## Current development status
+
+- **Training prototype:** established — one egg, its stand, clicking, a visible counter, rattling and training lockout.
+- **Six-stage progression:** established — the agreed ranks and thresholds are defined.
+- **Visual identity:** serious, battle-ready artwork direction implemented across the game and stage showcase; continue reviewing the artwork at its actual display size.
+- **Training experience:** the next area for review and refinement, using the questions in Phase 3 below.
+- **Arena and PvP:** long-term ambition only; not implemented and not part of the current scope.
+
+This status describes the project direction and known implementation state. It is not a claim that the live GitHub Pages site has been browser-tested.
+
 ## Testing and autoplay
 
 Automated testing must remain separate from the normal game.

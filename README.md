@@ -43,23 +43,23 @@ The rank thresholds are:
 | Clicks | Rank | Intended visual identity |
 |---:|---|---|
 | 0 | Egg | Plain, fragile-looking recruit. No battle equipment. |
-| 10 | Hardened Egg | Toughened shell, visible shell reinforcement and early battle-worn details. |
-| 25 | Armoured Egg | Distinct metal protection, including fitted armour plates and a breastplate. |
-| 50 | Fighter Egg | A more aggressive fighting expression, heavier protection and a clear fighter identity. |
-| 100 | Warrior Egg | A proper warrior helmet and plume, substantial armour and a battle-ready appearance. |
-| 200 | Arena Champion | The most elaborate stage: champion-quality gold detailing, distinctive headgear and imposing equipment. |
+| 10 | Hardened Egg | A thicker shell, natural reinforcement seams and early battle-worn details. |
+| 25 | Armoured Egg | Overlapping shell-grown plates that follow the egg's natural curves. |
+| 50 | Fighter Egg | Deeper shell ridges and reinforced overlapping growth, integrated into the egg. |
+| 100 | Warrior Egg | A raised crown ridge formed from the shell itself, with substantial natural reinforcement. |
+| 200 | Arena Champion | The most elaborate shell: layered natural ridges, fine mineral inlay and distinctive champion markings. |
 
 ### Visual design rules
 
 - The egg remains the main character; do not turn it into a human-shaped soldier.
 - Keep the same basic egg proportions and recognisable shell through every rank.
 - Each rank must be a meaningful visual step, not simply the previous design with one tiny extra decoration.
-- Equipment must fit the egg's shape and be readable at the game's display size.
-- Use a coherent armour style across the stages, with increasing quality and detail.
+- Any protection or decoration must follow the egg's natural surface; nothing should look like human clothing or equipment scaled down.
+- Build each upgrade into the shell itself: thicker shell, overlapping growth, ridges, seams and mineral-like detailing.
 - Make the stages distinct enough that a player can recognise the rank from the artwork.
 - Facial features must fit within the egg and remain legible. Use restrained, focused expressions; avoid oversized cartoon eyes, smiles and comic exaggeration.
-- The overall tone is serious and battle-ready. Use convincing fitted armour, darker forged metal, restrained bronze and deep red accents rather than bright, toy-like decoration.
-- The Arena Champion should feel like the culmination of the progression, not just the ordinary egg with a crown.
+- The overall tone is serious and battle-ready. Use natural shell tones, dark mineral seams, restrained bronze-like inlay and deep red markings rather than separate metal armour.
+- The Arena Champion should feel like the culmination of the egg's own natural evolution, not an ordinary egg wearing a crown or costume.
 - Avoid silly or mascot-like styling. The eggs should look like formidable fighters while remaining unmistakably eggs.
 
 The six-stage showcase at `levels.html` should reflect the same visual designs used by the main game. It is a reference page, not a separate character-design system.
@@ -128,7 +128,7 @@ Use that question to evaluate proposed changes. Do not assume the answer require
 
 - **Training prototype:** established — one egg, its stand, clicking, a visible counter, rattling and training lockout.
 - **Six-stage progression:** established — the agreed ranks and thresholds are defined.
-- **Visual identity:** serious, battle-ready artwork direction implemented across the game and stage showcase; continue reviewing the artwork at its actual display size.
+- **Visual identity:** egg-integrated shell progression being redesigned across the game and stage showcase; continue reviewing the artwork at its actual display size.
 - **Training experience:** the next area for review and refinement, using the questions in Phase 3 below.
 - **Arena and PvP:** long-term ambition only; not implemented and not part of the current scope.
 

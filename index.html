@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111014">
+  <title>The Unusual Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <div><p class="eyebrow">A short point-and-click adventure</p><h1>The Unusual Room</h1></div>
+      <p class="chapter">ONE ROOM. NO WAY OUT.</p>
+    </header>
+
+    <section class="room-wrap" aria-label="The room">
+      <div class="room" id="room">
+        <div class="ceiling"></div>
+        <div class="back-wall"></div>
+        <div class="floor"></div>
+        <div class="window"><span></span><i></i></div>
+        <button class="hotspot painting" data-object="painting" aria-label="Inspect the painting"><span></span></button>
+        <button class="hotspot clock" data-object="clock" aria-label="Inspect the clock"><span>11:58</span></button>
+        <button class="hotspot desk" data-object="desk" aria-label="Inspect the desk"><span></span></button>
+        <button class="hotspot door" data-object="door" aria-label="Inspect the door"><span></span></button>
+        <div class="shadow-person" aria-hidden="true"></div>
+      </div>
+      <p class="room-caption">Something is wrong with this room.</p>
+    </section>
+
+    <section class="lower">
+      <div class="story-panel" aria-live="polite">
+        <p class="panel-label">OBSERVATION</p>
+        <p id="message">You wake on a cold floor. The room smells of damp paper and something faintly metallic. The door has no handle on this side.</p>
+      </div>
+      <aside class="inventory">
+        <p class="panel-label">POCKETS</p>
+        <ul id="inventory"><li class="empty">Nothing. Yet.</li></ul>
+      </aside>
+    </section>
+    <footer><span>THE UNUSUAL ROOM</span><span>Look closely. It is looking back.</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

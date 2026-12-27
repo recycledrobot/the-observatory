@@ -57,7 +57,8 @@ The rank thresholds are:
 - Any protection or decoration must follow the egg's natural surface; nothing should look like human clothing or equipment scaled down.
 - Build each upgrade into the shell itself: thicker shell, overlapping growth, ridges, seams and mineral-like detailing.
 - Make the stages distinct enough that a player can recognise the rank from the artwork.
-- Facial features must fit within the egg and remain legible. Use restrained, focused expressions; avoid oversized cartoon eyes, smiles and comic exaggeration.
+- Facial features must fit within the egg and remain legible.
+- Facial features must remain fully visible at every rank; shell upgrades must never cover the eyes. Use restrained, focused expressions; avoid oversized cartoon eyes, smiles and comic exaggeration.
 - The overall tone is serious and battle-ready. Use natural shell tones, dark mineral seams, restrained bronze-like inlay and deep red markings rather than separate metal armour.
 - The Arena Champion should feel like the culmination of the egg's own natural evolution, not an ordinary egg wearing a crown or costume.
 - Avoid silly or mascot-like styling. The eggs should look like formidable fighters while remaining unmistakably eggs.

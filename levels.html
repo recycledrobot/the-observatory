@@ -4,341 +4,538 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#202020">
-<title>An Egg — Training Levels</title>
+<title>An Egg — War Egg Training Levels</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;padding:36px 20px 50px;background:#202020;color:#f5f1e8;font-family:system-ui,sans-serif}
 header{text-align:center;margin:0 auto 30px}
 h1{margin:0;font-size:clamp(28px,5vw,42px)}
 header p{margin:8px 0 0;color:#bdb8ad}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1050px;margin:auto}
-.card{min-height:330px;padding:18px 14px 20px;border:1px solid #55514b;border-radius:12px;background:#302f2d;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.egg{position:relative;width:190px;height:250px;display:grid;place-items:center;margin:auto auto 12px}
-.egg svg{display:block;width:100%;height:100%;overflow:visible}
-.egg #tough-upgrade,.egg #armour-upgrade,.egg #fighter-upgrade,.egg #warrior-upgrade,.egg #champion-upgrade{display:none}
-.egg.level-1 #tough-upgrade,.egg.level-2 #tough-upgrade,.egg.level-3 #tough-upgrade,.egg.level-4 #tough-upgrade,.egg.level-5 #tough-upgrade{display:block}
-.egg.level-2 #armour-upgrade,.egg.level-3 #armour-upgrade,.egg.level-4 #armour-upgrade,.egg.level-5 #armour-upgrade{display:block}
-.egg.level-3 #fighter-upgrade,.egg.level-4 #fighter-upgrade,.egg.level-5 #fighter-upgrade{display:block}
-.egg.level-4 #warrior-face,.egg.level-5 #warrior-face{display:block}
-.egg.level-4 #fighter-upgrade path,.egg.level-5 #fighter-upgrade path{display:none}
-.egg.level-5 #champion-face{display:block}
-.egg.level-5 #warrior-face{display:none}
-.egg.level-4 #warrior-upgrade,.egg.level-5 #warrior-upgrade{display:block}
-.egg.level-5 #champion-upgrade{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1120px;margin:auto}
+.card{min-height:380px;padding:18px 14px 20px;border:1px solid #55514b;border-radius:12px;background:linear-gradient(160deg,#393735,#292827);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.egg{display:block;width:210px;height:270px;margin:auto auto 12px;overflow:visible;filter:drop-shadow(0 12px 9px #0006)}
+
+.egg .level-1-up,.egg .level-2-up,.egg .level-3-up,.egg .level-4-up,.egg .level-5-up,
+.egg .face-veteran,.egg .face-fighter,.egg .face-warrior,.egg .face-champion{display:none}
+.egg.level-1 .level-1-up,.egg.level-2 .level-1-up,.egg.level-3 .level-1-up,.egg.level-4 .level-1-up,.egg.level-5 .level-1-up{display:block}
+.egg.level-2 .level-2-up,.egg.level-3 .level-2-up,.egg.level-4 .level-2-up,.egg.level-5 .level-2-up{display:block}
+.egg.level-3 .level-3-up,.egg.level-4 .level-3-up,.egg.level-5 .level-3-up{display:block}
+.egg.level-4 .level-4-up,.egg.level-5 .level-4-up{display:block}
+.egg.level-5 .level-5-up{display:block}
+.egg.level-1 .face-recruit{display:none}.egg.level-1 .face-veteran{display:block}
+.egg.level-2 .face-recruit,.egg.level-2 .face-veteran{display:none}.egg.level-2 .face-fighter{display:block}
+.egg.level-3 .face-recruit,.egg.level-3 .face-veteran,.egg.level-3 .face-fighter{display:none}.egg.level-3 .face-fighter{display:block}
+.egg.level-4 .face-recruit,.egg.level-4 .face-veteran,.egg.level-4 .face-fighter{display:none}.egg.level-4 .face-warrior{display:block}
+.egg.level-5 .face-recruit,.egg.level-5 .face-veteran,.egg.level-5 .face-fighter,.egg.level-5 .face-warrior{display:none}.egg.level-5 .face-champion{display:block}
+
 h2{margin:0;font-size:15px;letter-spacing:.06em}
-.card p{margin:5px 0 0;color:#c5bda9;font-size:13px}
+.card p{margin:5px 0 0;color:#c5bda9;font-size:13px;line-height:1.4}
+.card .threshold{color:#e8d9b5;font-weight:700}
 nav{margin-top:28px;text-align:center}
 a{color:#e8d9b5}
-@media(max-width:480px){body{padding:26px 14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:275px;padding:10px 6px}.egg{width:145px;height:205px}h2{font-size:12px}}
+@media(max-width:520px){body{padding:26px 12px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:315px;padding:10px 6px}.egg{width:155px;height:205px}h2{font-size:12px}.card p{font-size:11px}}
 </style>
 </head>
 <body>
-<header>
-<h1>An Egg: Training Levels</h1>
-<p>Six stages. One increasingly ridiculous egg.</p>
-</header>
-<main class="grid">
-<article class="card"><div class="egg level-0"><svg viewBox="0 0 200 260" role="img" aria-label="Egg stage preview" xmlns="http://www.w3.org/2000/svg">
+<header><h1>An Egg: War Egg Training Levels</h1><p>Six stages. One egg. Increasingly serious business.</p></header>
+<main class="grid"><article class="card"><div class="egg level-0"><svg class="egg" viewBox="0 0 220 270" role="img" aria-label="War Egg stage illustration" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="shell" cx="34%" cy="24%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#f3e8ce"/><stop offset=".84" stop-color="#ddc79e"/><stop offset="1" stop-color="#b69b6d"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e5"/><stop offset=".48" stop-color="#788994"/><stop offset="1" stop-color="#394852"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#d8a832"/><stop offset="1" stop-color="#8b5b17"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e85c42"/><stop offset="1" stop-color="#81251f"/></linearGradient>
 </defs>
-<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
-<g id="tough-upgrade">
- <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
- <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+<!-- The egg remains the same recognisable shape at every rank. -->
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#b69b6d" stroke-width="2"/>
+<path d="M80 34C55 72 43 120 44 166c1 39 15 67 39 83-31-8-49-37-49-81C34 111 55 54 80 34Z" fill="#fff" opacity=".32"/>
+<g class="level-1-up">
+ <path d="M110 12C72 12 34 98 34 166c0 54 30 88 76 88s76-34 76-88C186 98 148 12 110 12Z" fill="none" stroke="#8b7655" stroke-width="6"/>
+ <path d="M65 84l-12 17 13 7-8 17M157 75l-10 15 12 8-8 13M70 204l13-8 8 11" fill="none" stroke="#a58b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M70 185Q110 205 150 185" fill="none" stroke="#a58b62" stroke-width="3"/>
 </g>
-<g id="armour-upgrade">
- <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
- <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+<g class="level-2-up">
+ <path d="M43 143Q58 125 81 140L76 206Q55 219 39 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M177 143Q162 125 139 140L144 206Q165 219 181 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M48 158l25 8M172 158l-25 8" stroke="#e3e9e9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M75 181Q110 163 145 181L139 226Q110 246 81 226Z" fill="url(#steel)" stroke="#303e48" stroke-width="5"/>
+ <path d="M110 181l10 20-10 18-10-18Z" fill="url(#gold)" stroke="#5c4827" stroke-width="2"/>
+ <path d="M88 229l22 9 22-9" fill="none" stroke="#dce3e5" stroke-width="3"/>
 </g>
-<g id="fighter-upgrade">
- <path d="M62 108Q76 96 91 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <path d="M109 108Q124 96 138 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <ellipse cx="78" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="122" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="81" cy="128" rx="5" ry="7" fill="#302a27"/>
- <ellipse cx="125" cy="128" rx="5" ry="7" fill="#302a27"/>
- <circle cx="83" cy="125" r="2" fill="#fff"/>
- <circle cx="127" cy="125" r="2" fill="#fff"/>
- <path d="M88 158Q100 165 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="level-3-up">
+ <path d="M39 145L22 130 25 165 47 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M181 145L198 130 195 165 173 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M39 145l-13-19 23 6M181 145l13-19-23 6" fill="none" stroke="#d3dadd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M76 185Q110 169 144 185L139 228Q110 245 81 228Z" fill="#596b75" stroke="#293740" stroke-width="5"/>
+ <path d="M89 195l21 8 21-8M110 204v25" fill="none" stroke="#c5d0d4" stroke-width="3"/>
 </g>
-<g id="warrior-face">
- <path d="M62 109L91 116M138 109L109 116" fill="none" stroke="#40332e" stroke-width="7" stroke-linecap="round"/>
- <path d="M88 158Q100 150 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-recruit">
+ <ellipse cx="85" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="135" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="88" cy="141" rx="4.5" ry="6" fill="#292522"/><ellipse cx="138" cy="141" rx="4.5" ry="6" fill="#292522"/>
+ <circle cx="89" cy="137" r="2" fill="#fff"/><circle cx="139" cy="137" r="2" fill="#fff"/>
+ <path d="M76 119q9-7 18 0M126 119q9-7 18 0" fill="none" stroke="#655344" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="110" cy="174" rx="6" ry="8" fill="none" stroke="#875a49" stroke-width="3"/>
 </g>
-<g id="champion-face">
- <path d="M64 109Q78 101 91 112M136 109Q122 101 109 112" fill="none" stroke="#40332e" stroke-width="6" stroke-linecap="round"/>
- <path d="M88 156Q101 166 114 153" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-veteran">
+ <path d="M72 124l25 7M148 124l-25 7" stroke="#463a32" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="85" cy="140" rx="10" ry="12" fill="#fffdf5"/><ellipse cx="135" cy="140" rx="10" ry="12" fill="#fffdf5"/>
+ <ellipse cx="88" cy="142" rx="4" ry="6" fill="#292522"/><ellipse cx="138" cy="142" rx="4" ry="6" fill="#292522"/>
+ <path d="M94 176q16 8 32 0" fill="none" stroke="#754b3d" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="warrior-upgrade">
- <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
- <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
- <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
- <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+<g class="face-fighter">
+ <path d="M70 124l27 12M150 124l-27 12" stroke="#382f2b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M76 139q10-11 19 0v12q-10 8-19 0ZM125 139q10-11 19 0v12q-10 8-19 0Z" fill="#fffdf5" stroke="#64584c" stroke-width="2"/>
+ <ellipse cx="87" cy="145" rx="4" ry="6" fill="#211e1c"/><ellipse cx="137" cy="145" rx="4" ry="6" fill="#211e1c"/>
+ <path d="M94 178l8-5 8 5 8-5 8 5" fill="none" stroke="#633c32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g id="champion-upgrade">
- <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
- <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+<g class="face-warrior">
+ <path d="M73 132l23 7M147 132l-23 7" stroke="#332c28" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 145q9-8 17 0v10q-9 7-17 0ZM125 145q9-8 17 0v10q-9 7-17 0Z" fill="#fffdf5" stroke="#594c40" stroke-width="2"/>
+ <ellipse cx="88" cy="150" rx="4" ry="5" fill="#201d1b"/><ellipse cx="138" cy="150" rx="4" ry="5" fill="#201d1b"/>
+ <path d="M94 181q16 10 32 0" fill="none" stroke="#603b31" stroke-width="5" stroke-linecap="round"/>
 </g>
-</svg></div><h2>EGG</h2><p>0 clicks</p></article>
-<article class="card"><div class="egg level-1"><svg viewBox="0 0 200 260" role="img" aria-label="Egg stage preview" xmlns="http://www.w3.org/2000/svg">
+<g class="face-champion">
+ <path d="M73 130q12-8 24 1M147 130q-12-8-24 1" fill="none" stroke="#302821" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 144q9-9 18 0v11q-9 7-18 0ZM125 144q9-9 18 0v11q-9 7-18 0Z" fill="#fffdf5" stroke="#574535" stroke-width="2"/>
+ <ellipse cx="88" cy="149" rx="4" ry="5" fill="#201b17"/><ellipse cx="138" cy="149" rx="4" ry="5" fill="#201b17"/>
+ <path d="M91 177q19 18 38 0" fill="none" stroke="#6d3428" stroke-width="5" stroke-linecap="round"/>
+ <path d="M96 183l5 5 5-4 5 4 5-5" fill="#fff5dc"/>
+</g>
+<g class="level-4-up">
+ <path d="M48 83Q56 31 110 20Q164 31 172 83L151 99Q110 77 69 99Z" fill="url(#steel)" stroke="#293943" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 24l12 34-12 13-12-13Z" fill="url(#gold)" stroke="#60491f" stroke-width="3"/>
+ <path d="M49 78L29 97 54 108M171 78l20 19-25 11" fill="url(#steel)" stroke="#293943" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M62 192l-8 23 22 12M158 192l8 23-22 12" fill="none" stroke="#293943" stroke-width="9" stroke-linecap="round"/>
+ <path d="M110 10Q95 0 93 21Q83 10 77 26Q96 28 110 24Q124 28 143 26Q137 10 127 21Q125 0 110 10Z" fill="url(#red)" stroke="#722b25" stroke-width="3"/>
+</g>
+<g class="level-5-up">
+ <path d="M110 2l12 22 25-10-5 30-32 13-32-13-5-30 25 10Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="110" cy="34" r="7" fill="#f8e8a2" stroke="#8b5b17" stroke-width="2"/>
+ <path d="M42 157L15 136 19 190 49 210 62 185Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M178 157l27-21-4 54-30 20-13-25Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M23 165l23 10M197 165l-23 10" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 186l8 17-8 18-8-18Z" fill="#e94d36" stroke="#682c22" stroke-width="3"/>
+ <path d="M87 229l23 11 23-11" fill="none" stroke="#f5d36c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 117l-15-43 9-4 24 43Z" fill="url(#steel)" stroke="#26353e" stroke-width="3"/>
+ <path d="M15 74l8-26 8 26Z" fill="#e3e8e8" stroke="#26353e" stroke-width="2"/>
+ <path d="M16 111l26 15" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg></div><h2>EGG</h2><p class="threshold">0 clicks</p><p class="description">A nervous recruit. No armour. No idea what is coming.</p></article>
+<article class="card"><div class="egg level-1"><svg class="egg" viewBox="0 0 220 270" role="img" aria-label="War Egg stage illustration" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="shell" cx="34%" cy="24%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#f3e8ce"/><stop offset=".84" stop-color="#ddc79e"/><stop offset="1" stop-color="#b69b6d"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e5"/><stop offset=".48" stop-color="#788994"/><stop offset="1" stop-color="#394852"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#d8a832"/><stop offset="1" stop-color="#8b5b17"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e85c42"/><stop offset="1" stop-color="#81251f"/></linearGradient>
 </defs>
-<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
-<g id="tough-upgrade">
- <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
- <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+<!-- The egg remains the same recognisable shape at every rank. -->
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#b69b6d" stroke-width="2"/>
+<path d="M80 34C55 72 43 120 44 166c1 39 15 67 39 83-31-8-49-37-49-81C34 111 55 54 80 34Z" fill="#fff" opacity=".32"/>
+<g class="level-1-up">
+ <path d="M110 12C72 12 34 98 34 166c0 54 30 88 76 88s76-34 76-88C186 98 148 12 110 12Z" fill="none" stroke="#8b7655" stroke-width="6"/>
+ <path d="M65 84l-12 17 13 7-8 17M157 75l-10 15 12 8-8 13M70 204l13-8 8 11" fill="none" stroke="#a58b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M70 185Q110 205 150 185" fill="none" stroke="#a58b62" stroke-width="3"/>
 </g>
-<g id="armour-upgrade">
- <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
- <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+<g class="level-2-up">
+ <path d="M43 143Q58 125 81 140L76 206Q55 219 39 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M177 143Q162 125 139 140L144 206Q165 219 181 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M48 158l25 8M172 158l-25 8" stroke="#e3e9e9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M75 181Q110 163 145 181L139 226Q110 246 81 226Z" fill="url(#steel)" stroke="#303e48" stroke-width="5"/>
+ <path d="M110 181l10 20-10 18-10-18Z" fill="url(#gold)" stroke="#5c4827" stroke-width="2"/>
+ <path d="M88 229l22 9 22-9" fill="none" stroke="#dce3e5" stroke-width="3"/>
 </g>
-<g id="fighter-upgrade">
- <path d="M62 108Q76 96 91 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <path d="M109 108Q124 96 138 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <ellipse cx="78" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="122" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="81" cy="128" rx="5" ry="7" fill="#302a27"/>
- <ellipse cx="125" cy="128" rx="5" ry="7" fill="#302a27"/>
- <circle cx="83" cy="125" r="2" fill="#fff"/>
- <circle cx="127" cy="125" r="2" fill="#fff"/>
- <path d="M88 158Q100 165 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="level-3-up">
+ <path d="M39 145L22 130 25 165 47 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M181 145L198 130 195 165 173 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M39 145l-13-19 23 6M181 145l13-19-23 6" fill="none" stroke="#d3dadd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M76 185Q110 169 144 185L139 228Q110 245 81 228Z" fill="#596b75" stroke="#293740" stroke-width="5"/>
+ <path d="M89 195l21 8 21-8M110 204v25" fill="none" stroke="#c5d0d4" stroke-width="3"/>
 </g>
-<g id="warrior-face">
- <path d="M62 109L91 116M138 109L109 116" fill="none" stroke="#40332e" stroke-width="7" stroke-linecap="round"/>
- <path d="M88 158Q100 150 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-recruit">
+ <ellipse cx="85" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="135" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="88" cy="141" rx="4.5" ry="6" fill="#292522"/><ellipse cx="138" cy="141" rx="4.5" ry="6" fill="#292522"/>
+ <circle cx="89" cy="137" r="2" fill="#fff"/><circle cx="139" cy="137" r="2" fill="#fff"/>
+ <path d="M76 119q9-7 18 0M126 119q9-7 18 0" fill="none" stroke="#655344" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="110" cy="174" rx="6" ry="8" fill="none" stroke="#875a49" stroke-width="3"/>
 </g>
-<g id="champion-face">
- <path d="M64 109Q78 101 91 112M136 109Q122 101 109 112" fill="none" stroke="#40332e" stroke-width="6" stroke-linecap="round"/>
- <path d="M88 156Q101 166 114 153" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-veteran">
+ <path d="M72 124l25 7M148 124l-25 7" stroke="#463a32" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="85" cy="140" rx="10" ry="12" fill="#fffdf5"/><ellipse cx="135" cy="140" rx="10" ry="12" fill="#fffdf5"/>
+ <ellipse cx="88" cy="142" rx="4" ry="6" fill="#292522"/><ellipse cx="138" cy="142" rx="4" ry="6" fill="#292522"/>
+ <path d="M94 176q16 8 32 0" fill="none" stroke="#754b3d" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="warrior-upgrade">
- <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
- <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
- <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
- <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+<g class="face-fighter">
+ <path d="M70 124l27 12M150 124l-27 12" stroke="#382f2b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M76 139q10-11 19 0v12q-10 8-19 0ZM125 139q10-11 19 0v12q-10 8-19 0Z" fill="#fffdf5" stroke="#64584c" stroke-width="2"/>
+ <ellipse cx="87" cy="145" rx="4" ry="6" fill="#211e1c"/><ellipse cx="137" cy="145" rx="4" ry="6" fill="#211e1c"/>
+ <path d="M94 178l8-5 8 5 8-5 8 5" fill="none" stroke="#633c32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g id="champion-upgrade">
- <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
- <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+<g class="face-warrior">
+ <path d="M73 132l23 7M147 132l-23 7" stroke="#332c28" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 145q9-8 17 0v10q-9 7-17 0ZM125 145q9-8 17 0v10q-9 7-17 0Z" fill="#fffdf5" stroke="#594c40" stroke-width="2"/>
+ <ellipse cx="88" cy="150" rx="4" ry="5" fill="#201d1b"/><ellipse cx="138" cy="150" rx="4" ry="5" fill="#201d1b"/>
+ <path d="M94 181q16 10 32 0" fill="none" stroke="#603b31" stroke-width="5" stroke-linecap="round"/>
 </g>
-</svg></div><h2>HARDENED EGG</h2><p>10 clicks</p></article>
-<article class="card"><div class="egg level-2"><svg viewBox="0 0 200 260" role="img" aria-label="Egg stage preview" xmlns="http://www.w3.org/2000/svg">
+<g class="face-champion">
+ <path d="M73 130q12-8 24 1M147 130q-12-8-24 1" fill="none" stroke="#302821" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 144q9-9 18 0v11q-9 7-18 0ZM125 144q9-9 18 0v11q-9 7-18 0Z" fill="#fffdf5" stroke="#574535" stroke-width="2"/>
+ <ellipse cx="88" cy="149" rx="4" ry="5" fill="#201b17"/><ellipse cx="138" cy="149" rx="4" ry="5" fill="#201b17"/>
+ <path d="M91 177q19 18 38 0" fill="none" stroke="#6d3428" stroke-width="5" stroke-linecap="round"/>
+ <path d="M96 183l5 5 5-4 5 4 5-5" fill="#fff5dc"/>
+</g>
+<g class="level-4-up">
+ <path d="M48 83Q56 31 110 20Q164 31 172 83L151 99Q110 77 69 99Z" fill="url(#steel)" stroke="#293943" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 24l12 34-12 13-12-13Z" fill="url(#gold)" stroke="#60491f" stroke-width="3"/>
+ <path d="M49 78L29 97 54 108M171 78l20 19-25 11" fill="url(#steel)" stroke="#293943" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M62 192l-8 23 22 12M158 192l8 23-22 12" fill="none" stroke="#293943" stroke-width="9" stroke-linecap="round"/>
+ <path d="M110 10Q95 0 93 21Q83 10 77 26Q96 28 110 24Q124 28 143 26Q137 10 127 21Q125 0 110 10Z" fill="url(#red)" stroke="#722b25" stroke-width="3"/>
+</g>
+<g class="level-5-up">
+ <path d="M110 2l12 22 25-10-5 30-32 13-32-13-5-30 25 10Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="110" cy="34" r="7" fill="#f8e8a2" stroke="#8b5b17" stroke-width="2"/>
+ <path d="M42 157L15 136 19 190 49 210 62 185Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M178 157l27-21-4 54-30 20-13-25Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M23 165l23 10M197 165l-23 10" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 186l8 17-8 18-8-18Z" fill="#e94d36" stroke="#682c22" stroke-width="3"/>
+ <path d="M87 229l23 11 23-11" fill="none" stroke="#f5d36c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 117l-15-43 9-4 24 43Z" fill="url(#steel)" stroke="#26353e" stroke-width="3"/>
+ <path d="M15 74l8-26 8 26Z" fill="#e3e8e8" stroke="#26353e" stroke-width="2"/>
+ <path d="M16 111l26 15" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg></div><h2>HARDENED EGG</h2><p class="threshold">10 clicks</p><p class="description">The shell toughens. First battle scars appear.</p></article>
+<article class="card"><div class="egg level-2"><svg class="egg" viewBox="0 0 220 270" role="img" aria-label="War Egg stage illustration" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="shell" cx="34%" cy="24%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#f3e8ce"/><stop offset=".84" stop-color="#ddc79e"/><stop offset="1" stop-color="#b69b6d"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e5"/><stop offset=".48" stop-color="#788994"/><stop offset="1" stop-color="#394852"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#d8a832"/><stop offset="1" stop-color="#8b5b17"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e85c42"/><stop offset="1" stop-color="#81251f"/></linearGradient>
 </defs>
-<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
-<g id="tough-upgrade">
- <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
- <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+<!-- The egg remains the same recognisable shape at every rank. -->
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#b69b6d" stroke-width="2"/>
+<path d="M80 34C55 72 43 120 44 166c1 39 15 67 39 83-31-8-49-37-49-81C34 111 55 54 80 34Z" fill="#fff" opacity=".32"/>
+<g class="level-1-up">
+ <path d="M110 12C72 12 34 98 34 166c0 54 30 88 76 88s76-34 76-88C186 98 148 12 110 12Z" fill="none" stroke="#8b7655" stroke-width="6"/>
+ <path d="M65 84l-12 17 13 7-8 17M157 75l-10 15 12 8-8 13M70 204l13-8 8 11" fill="none" stroke="#a58b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M70 185Q110 205 150 185" fill="none" stroke="#a58b62" stroke-width="3"/>
 </g>
-<g id="armour-upgrade">
- <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
- <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+<g class="level-2-up">
+ <path d="M43 143Q58 125 81 140L76 206Q55 219 39 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M177 143Q162 125 139 140L144 206Q165 219 181 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M48 158l25 8M172 158l-25 8" stroke="#e3e9e9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M75 181Q110 163 145 181L139 226Q110 246 81 226Z" fill="url(#steel)" stroke="#303e48" stroke-width="5"/>
+ <path d="M110 181l10 20-10 18-10-18Z" fill="url(#gold)" stroke="#5c4827" stroke-width="2"/>
+ <path d="M88 229l22 9 22-9" fill="none" stroke="#dce3e5" stroke-width="3"/>
 </g>
-<g id="fighter-upgrade">
- <path d="M62 108Q76 96 91 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <path d="M109 108Q124 96 138 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <ellipse cx="78" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="122" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="81" cy="128" rx="5" ry="7" fill="#302a27"/>
- <ellipse cx="125" cy="128" rx="5" ry="7" fill="#302a27"/>
- <circle cx="83" cy="125" r="2" fill="#fff"/>
- <circle cx="127" cy="125" r="2" fill="#fff"/>
- <path d="M88 158Q100 165 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="level-3-up">
+ <path d="M39 145L22 130 25 165 47 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M181 145L198 130 195 165 173 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M39 145l-13-19 23 6M181 145l13-19-23 6" fill="none" stroke="#d3dadd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M76 185Q110 169 144 185L139 228Q110 245 81 228Z" fill="#596b75" stroke="#293740" stroke-width="5"/>
+ <path d="M89 195l21 8 21-8M110 204v25" fill="none" stroke="#c5d0d4" stroke-width="3"/>
 </g>
-<g id="warrior-face">
- <path d="M62 109L91 116M138 109L109 116" fill="none" stroke="#40332e" stroke-width="7" stroke-linecap="round"/>
- <path d="M88 158Q100 150 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-recruit">
+ <ellipse cx="85" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="135" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="88" cy="141" rx="4.5" ry="6" fill="#292522"/><ellipse cx="138" cy="141" rx="4.5" ry="6" fill="#292522"/>
+ <circle cx="89" cy="137" r="2" fill="#fff"/><circle cx="139" cy="137" r="2" fill="#fff"/>
+ <path d="M76 119q9-7 18 0M126 119q9-7 18 0" fill="none" stroke="#655344" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="110" cy="174" rx="6" ry="8" fill="none" stroke="#875a49" stroke-width="3"/>
 </g>
-<g id="champion-face">
- <path d="M64 109Q78 101 91 112M136 109Q122 101 109 112" fill="none" stroke="#40332e" stroke-width="6" stroke-linecap="round"/>
- <path d="M88 156Q101 166 114 153" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-veteran">
+ <path d="M72 124l25 7M148 124l-25 7" stroke="#463a32" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="85" cy="140" rx="10" ry="12" fill="#fffdf5"/><ellipse cx="135" cy="140" rx="10" ry="12" fill="#fffdf5"/>
+ <ellipse cx="88" cy="142" rx="4" ry="6" fill="#292522"/><ellipse cx="138" cy="142" rx="4" ry="6" fill="#292522"/>
+ <path d="M94 176q16 8 32 0" fill="none" stroke="#754b3d" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="warrior-upgrade">
- <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
- <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
- <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
- <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+<g class="face-fighter">
+ <path d="M70 124l27 12M150 124l-27 12" stroke="#382f2b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M76 139q10-11 19 0v12q-10 8-19 0ZM125 139q10-11 19 0v12q-10 8-19 0Z" fill="#fffdf5" stroke="#64584c" stroke-width="2"/>
+ <ellipse cx="87" cy="145" rx="4" ry="6" fill="#211e1c"/><ellipse cx="137" cy="145" rx="4" ry="6" fill="#211e1c"/>
+ <path d="M94 178l8-5 8 5 8-5 8 5" fill="none" stroke="#633c32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g id="champion-upgrade">
- <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
- <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+<g class="face-warrior">
+ <path d="M73 132l23 7M147 132l-23 7" stroke="#332c28" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 145q9-8 17 0v10q-9 7-17 0ZM125 145q9-8 17 0v10q-9 7-17 0Z" fill="#fffdf5" stroke="#594c40" stroke-width="2"/>
+ <ellipse cx="88" cy="150" rx="4" ry="5" fill="#201d1b"/><ellipse cx="138" cy="150" rx="4" ry="5" fill="#201d1b"/>
+ <path d="M94 181q16 10 32 0" fill="none" stroke="#603b31" stroke-width="5" stroke-linecap="round"/>
 </g>
-</svg></div><h2>ARMOURED EGG</h2><p>25 clicks</p></article>
-<article class="card"><div class="egg level-3"><svg viewBox="0 0 200 260" role="img" aria-label="Egg stage preview" xmlns="http://www.w3.org/2000/svg">
+<g class="face-champion">
+ <path d="M73 130q12-8 24 1M147 130q-12-8-24 1" fill="none" stroke="#302821" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 144q9-9 18 0v11q-9 7-18 0ZM125 144q9-9 18 0v11q-9 7-18 0Z" fill="#fffdf5" stroke="#574535" stroke-width="2"/>
+ <ellipse cx="88" cy="149" rx="4" ry="5" fill="#201b17"/><ellipse cx="138" cy="149" rx="4" ry="5" fill="#201b17"/>
+ <path d="M91 177q19 18 38 0" fill="none" stroke="#6d3428" stroke-width="5" stroke-linecap="round"/>
+ <path d="M96 183l5 5 5-4 5 4 5-5" fill="#fff5dc"/>
+</g>
+<g class="level-4-up">
+ <path d="M48 83Q56 31 110 20Q164 31 172 83L151 99Q110 77 69 99Z" fill="url(#steel)" stroke="#293943" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 24l12 34-12 13-12-13Z" fill="url(#gold)" stroke="#60491f" stroke-width="3"/>
+ <path d="M49 78L29 97 54 108M171 78l20 19-25 11" fill="url(#steel)" stroke="#293943" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M62 192l-8 23 22 12M158 192l8 23-22 12" fill="none" stroke="#293943" stroke-width="9" stroke-linecap="round"/>
+ <path d="M110 10Q95 0 93 21Q83 10 77 26Q96 28 110 24Q124 28 143 26Q137 10 127 21Q125 0 110 10Z" fill="url(#red)" stroke="#722b25" stroke-width="3"/>
+</g>
+<g class="level-5-up">
+ <path d="M110 2l12 22 25-10-5 30-32 13-32-13-5-30 25 10Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="110" cy="34" r="7" fill="#f8e8a2" stroke="#8b5b17" stroke-width="2"/>
+ <path d="M42 157L15 136 19 190 49 210 62 185Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M178 157l27-21-4 54-30 20-13-25Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M23 165l23 10M197 165l-23 10" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 186l8 17-8 18-8-18Z" fill="#e94d36" stroke="#682c22" stroke-width="3"/>
+ <path d="M87 229l23 11 23-11" fill="none" stroke="#f5d36c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 117l-15-43 9-4 24 43Z" fill="url(#steel)" stroke="#26353e" stroke-width="3"/>
+ <path d="M15 74l8-26 8 26Z" fill="#e3e8e8" stroke="#26353e" stroke-width="2"/>
+ <path d="M16 111l26 15" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg></div><h2>ARMOURED EGG</h2><p class="threshold">25 clicks</p><p class="description">Steel shoulder plates and a proper breastplate.</p></article>
+<article class="card"><div class="egg level-3"><svg class="egg" viewBox="0 0 220 270" role="img" aria-label="War Egg stage illustration" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="shell" cx="34%" cy="24%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#f3e8ce"/><stop offset=".84" stop-color="#ddc79e"/><stop offset="1" stop-color="#b69b6d"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e5"/><stop offset=".48" stop-color="#788994"/><stop offset="1" stop-color="#394852"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#d8a832"/><stop offset="1" stop-color="#8b5b17"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e85c42"/><stop offset="1" stop-color="#81251f"/></linearGradient>
 </defs>
-<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
-<g id="tough-upgrade">
- <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
- <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+<!-- The egg remains the same recognisable shape at every rank. -->
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#b69b6d" stroke-width="2"/>
+<path d="M80 34C55 72 43 120 44 166c1 39 15 67 39 83-31-8-49-37-49-81C34 111 55 54 80 34Z" fill="#fff" opacity=".32"/>
+<g class="level-1-up">
+ <path d="M110 12C72 12 34 98 34 166c0 54 30 88 76 88s76-34 76-88C186 98 148 12 110 12Z" fill="none" stroke="#8b7655" stroke-width="6"/>
+ <path d="M65 84l-12 17 13 7-8 17M157 75l-10 15 12 8-8 13M70 204l13-8 8 11" fill="none" stroke="#a58b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M70 185Q110 205 150 185" fill="none" stroke="#a58b62" stroke-width="3"/>
 </g>
-<g id="armour-upgrade">
- <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
- <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+<g class="level-2-up">
+ <path d="M43 143Q58 125 81 140L76 206Q55 219 39 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M177 143Q162 125 139 140L144 206Q165 219 181 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M48 158l25 8M172 158l-25 8" stroke="#e3e9e9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M75 181Q110 163 145 181L139 226Q110 246 81 226Z" fill="url(#steel)" stroke="#303e48" stroke-width="5"/>
+ <path d="M110 181l10 20-10 18-10-18Z" fill="url(#gold)" stroke="#5c4827" stroke-width="2"/>
+ <path d="M88 229l22 9 22-9" fill="none" stroke="#dce3e5" stroke-width="3"/>
 </g>
-<g id="fighter-upgrade">
- <path d="M62 108Q76 96 91 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <path d="M109 108Q124 96 138 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <ellipse cx="78" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="122" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="81" cy="128" rx="5" ry="7" fill="#302a27"/>
- <ellipse cx="125" cy="128" rx="5" ry="7" fill="#302a27"/>
- <circle cx="83" cy="125" r="2" fill="#fff"/>
- <circle cx="127" cy="125" r="2" fill="#fff"/>
- <path d="M88 158Q100 165 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="level-3-up">
+ <path d="M39 145L22 130 25 165 47 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M181 145L198 130 195 165 173 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M39 145l-13-19 23 6M181 145l13-19-23 6" fill="none" stroke="#d3dadd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M76 185Q110 169 144 185L139 228Q110 245 81 228Z" fill="#596b75" stroke="#293740" stroke-width="5"/>
+ <path d="M89 195l21 8 21-8M110 204v25" fill="none" stroke="#c5d0d4" stroke-width="3"/>
 </g>
-<g id="warrior-face">
- <path d="M62 109L91 116M138 109L109 116" fill="none" stroke="#40332e" stroke-width="7" stroke-linecap="round"/>
- <path d="M88 158Q100 150 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-recruit">
+ <ellipse cx="85" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="135" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="88" cy="141" rx="4.5" ry="6" fill="#292522"/><ellipse cx="138" cy="141" rx="4.5" ry="6" fill="#292522"/>
+ <circle cx="89" cy="137" r="2" fill="#fff"/><circle cx="139" cy="137" r="2" fill="#fff"/>
+ <path d="M76 119q9-7 18 0M126 119q9-7 18 0" fill="none" stroke="#655344" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="110" cy="174" rx="6" ry="8" fill="none" stroke="#875a49" stroke-width="3"/>
 </g>
-<g id="champion-face">
- <path d="M64 109Q78 101 91 112M136 109Q122 101 109 112" fill="none" stroke="#40332e" stroke-width="6" stroke-linecap="round"/>
- <path d="M88 156Q101 166 114 153" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-veteran">
+ <path d="M72 124l25 7M148 124l-25 7" stroke="#463a32" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="85" cy="140" rx="10" ry="12" fill="#fffdf5"/><ellipse cx="135" cy="140" rx="10" ry="12" fill="#fffdf5"/>
+ <ellipse cx="88" cy="142" rx="4" ry="6" fill="#292522"/><ellipse cx="138" cy="142" rx="4" ry="6" fill="#292522"/>
+ <path d="M94 176q16 8 32 0" fill="none" stroke="#754b3d" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="warrior-upgrade">
- <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
- <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
- <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
- <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+<g class="face-fighter">
+ <path d="M70 124l27 12M150 124l-27 12" stroke="#382f2b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M76 139q10-11 19 0v12q-10 8-19 0ZM125 139q10-11 19 0v12q-10 8-19 0Z" fill="#fffdf5" stroke="#64584c" stroke-width="2"/>
+ <ellipse cx="87" cy="145" rx="4" ry="6" fill="#211e1c"/><ellipse cx="137" cy="145" rx="4" ry="6" fill="#211e1c"/>
+ <path d="M94 178l8-5 8 5 8-5 8 5" fill="none" stroke="#633c32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g id="champion-upgrade">
- <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
- <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+<g class="face-warrior">
+ <path d="M73 132l23 7M147 132l-23 7" stroke="#332c28" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 145q9-8 17 0v10q-9 7-17 0ZM125 145q9-8 17 0v10q-9 7-17 0Z" fill="#fffdf5" stroke="#594c40" stroke-width="2"/>
+ <ellipse cx="88" cy="150" rx="4" ry="5" fill="#201d1b"/><ellipse cx="138" cy="150" rx="4" ry="5" fill="#201d1b"/>
+ <path d="M94 181q16 10 32 0" fill="none" stroke="#603b31" stroke-width="5" stroke-linecap="round"/>
 </g>
-</svg></div><h2>FIGHTER EGG</h2><p>50 clicks</p></article>
-<article class="card"><div class="egg level-4"><svg viewBox="0 0 200 260" role="img" aria-label="Egg stage preview" xmlns="http://www.w3.org/2000/svg">
+<g class="face-champion">
+ <path d="M73 130q12-8 24 1M147 130q-12-8-24 1" fill="none" stroke="#302821" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 144q9-9 18 0v11q-9 7-18 0ZM125 144q9-9 18 0v11q-9 7-18 0Z" fill="#fffdf5" stroke="#574535" stroke-width="2"/>
+ <ellipse cx="88" cy="149" rx="4" ry="5" fill="#201b17"/><ellipse cx="138" cy="149" rx="4" ry="5" fill="#201b17"/>
+ <path d="M91 177q19 18 38 0" fill="none" stroke="#6d3428" stroke-width="5" stroke-linecap="round"/>
+ <path d="M96 183l5 5 5-4 5 4 5-5" fill="#fff5dc"/>
+</g>
+<g class="level-4-up">
+ <path d="M48 83Q56 31 110 20Q164 31 172 83L151 99Q110 77 69 99Z" fill="url(#steel)" stroke="#293943" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 24l12 34-12 13-12-13Z" fill="url(#gold)" stroke="#60491f" stroke-width="3"/>
+ <path d="M49 78L29 97 54 108M171 78l20 19-25 11" fill="url(#steel)" stroke="#293943" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M62 192l-8 23 22 12M158 192l8 23-22 12" fill="none" stroke="#293943" stroke-width="9" stroke-linecap="round"/>
+ <path d="M110 10Q95 0 93 21Q83 10 77 26Q96 28 110 24Q124 28 143 26Q137 10 127 21Q125 0 110 10Z" fill="url(#red)" stroke="#722b25" stroke-width="3"/>
+</g>
+<g class="level-5-up">
+ <path d="M110 2l12 22 25-10-5 30-32 13-32-13-5-30 25 10Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="110" cy="34" r="7" fill="#f8e8a2" stroke="#8b5b17" stroke-width="2"/>
+ <path d="M42 157L15 136 19 190 49 210 62 185Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M178 157l27-21-4 54-30 20-13-25Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M23 165l23 10M197 165l-23 10" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 186l8 17-8 18-8-18Z" fill="#e94d36" stroke="#682c22" stroke-width="3"/>
+ <path d="M87 229l23 11 23-11" fill="none" stroke="#f5d36c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 117l-15-43 9-4 24 43Z" fill="url(#steel)" stroke="#26353e" stroke-width="3"/>
+ <path d="M15 74l8-26 8 26Z" fill="#e3e8e8" stroke="#26353e" stroke-width="2"/>
+ <path d="M16 111l26 15" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg></div><h2>FIGHTER EGG</h2><p class="threshold">50 clicks</p><p class="description">Spiked pauldrons. A face that means business.</p></article>
+<article class="card"><div class="egg level-4"><svg class="egg" viewBox="0 0 220 270" role="img" aria-label="War Egg stage illustration" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="shell" cx="34%" cy="24%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#f3e8ce"/><stop offset=".84" stop-color="#ddc79e"/><stop offset="1" stop-color="#b69b6d"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e5"/><stop offset=".48" stop-color="#788994"/><stop offset="1" stop-color="#394852"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#d8a832"/><stop offset="1" stop-color="#8b5b17"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e85c42"/><stop offset="1" stop-color="#81251f"/></linearGradient>
 </defs>
-<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
-<g id="tough-upgrade">
- <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
- <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+<!-- The egg remains the same recognisable shape at every rank. -->
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#b69b6d" stroke-width="2"/>
+<path d="M80 34C55 72 43 120 44 166c1 39 15 67 39 83-31-8-49-37-49-81C34 111 55 54 80 34Z" fill="#fff" opacity=".32"/>
+<g class="level-1-up">
+ <path d="M110 12C72 12 34 98 34 166c0 54 30 88 76 88s76-34 76-88C186 98 148 12 110 12Z" fill="none" stroke="#8b7655" stroke-width="6"/>
+ <path d="M65 84l-12 17 13 7-8 17M157 75l-10 15 12 8-8 13M70 204l13-8 8 11" fill="none" stroke="#a58b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M70 185Q110 205 150 185" fill="none" stroke="#a58b62" stroke-width="3"/>
 </g>
-<g id="armour-upgrade">
- <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
- <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+<g class="level-2-up">
+ <path d="M43 143Q58 125 81 140L76 206Q55 219 39 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M177 143Q162 125 139 140L144 206Q165 219 181 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M48 158l25 8M172 158l-25 8" stroke="#e3e9e9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M75 181Q110 163 145 181L139 226Q110 246 81 226Z" fill="url(#steel)" stroke="#303e48" stroke-width="5"/>
+ <path d="M110 181l10 20-10 18-10-18Z" fill="url(#gold)" stroke="#5c4827" stroke-width="2"/>
+ <path d="M88 229l22 9 22-9" fill="none" stroke="#dce3e5" stroke-width="3"/>
 </g>
-<g id="fighter-upgrade">
- <path d="M62 108Q76 96 91 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <path d="M109 108Q124 96 138 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <ellipse cx="78" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="122" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="81" cy="128" rx="5" ry="7" fill="#302a27"/>
- <ellipse cx="125" cy="128" rx="5" ry="7" fill="#302a27"/>
- <circle cx="83" cy="125" r="2" fill="#fff"/>
- <circle cx="127" cy="125" r="2" fill="#fff"/>
- <path d="M88 158Q100 165 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="level-3-up">
+ <path d="M39 145L22 130 25 165 47 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M181 145L198 130 195 165 173 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M39 145l-13-19 23 6M181 145l13-19-23 6" fill="none" stroke="#d3dadd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M76 185Q110 169 144 185L139 228Q110 245 81 228Z" fill="#596b75" stroke="#293740" stroke-width="5"/>
+ <path d="M89 195l21 8 21-8M110 204v25" fill="none" stroke="#c5d0d4" stroke-width="3"/>
 </g>
-<g id="warrior-face">
- <path d="M62 109L91 116M138 109L109 116" fill="none" stroke="#40332e" stroke-width="7" stroke-linecap="round"/>
- <path d="M88 158Q100 150 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-recruit">
+ <ellipse cx="85" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="135" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="88" cy="141" rx="4.5" ry="6" fill="#292522"/><ellipse cx="138" cy="141" rx="4.5" ry="6" fill="#292522"/>
+ <circle cx="89" cy="137" r="2" fill="#fff"/><circle cx="139" cy="137" r="2" fill="#fff"/>
+ <path d="M76 119q9-7 18 0M126 119q9-7 18 0" fill="none" stroke="#655344" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="110" cy="174" rx="6" ry="8" fill="none" stroke="#875a49" stroke-width="3"/>
 </g>
-<g id="champion-face">
- <path d="M64 109Q78 101 91 112M136 109Q122 101 109 112" fill="none" stroke="#40332e" stroke-width="6" stroke-linecap="round"/>
- <path d="M88 156Q101 166 114 153" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-veteran">
+ <path d="M72 124l25 7M148 124l-25 7" stroke="#463a32" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="85" cy="140" rx="10" ry="12" fill="#fffdf5"/><ellipse cx="135" cy="140" rx="10" ry="12" fill="#fffdf5"/>
+ <ellipse cx="88" cy="142" rx="4" ry="6" fill="#292522"/><ellipse cx="138" cy="142" rx="4" ry="6" fill="#292522"/>
+ <path d="M94 176q16 8 32 0" fill="none" stroke="#754b3d" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="warrior-upgrade">
- <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
- <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
- <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
- <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+<g class="face-fighter">
+ <path d="M70 124l27 12M150 124l-27 12" stroke="#382f2b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M76 139q10-11 19 0v12q-10 8-19 0ZM125 139q10-11 19 0v12q-10 8-19 0Z" fill="#fffdf5" stroke="#64584c" stroke-width="2"/>
+ <ellipse cx="87" cy="145" rx="4" ry="6" fill="#211e1c"/><ellipse cx="137" cy="145" rx="4" ry="6" fill="#211e1c"/>
+ <path d="M94 178l8-5 8 5 8-5 8 5" fill="none" stroke="#633c32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g id="champion-upgrade">
- <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
- <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+<g class="face-warrior">
+ <path d="M73 132l23 7M147 132l-23 7" stroke="#332c28" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 145q9-8 17 0v10q-9 7-17 0ZM125 145q9-8 17 0v10q-9 7-17 0Z" fill="#fffdf5" stroke="#594c40" stroke-width="2"/>
+ <ellipse cx="88" cy="150" rx="4" ry="5" fill="#201d1b"/><ellipse cx="138" cy="150" rx="4" ry="5" fill="#201d1b"/>
+ <path d="M94 181q16 10 32 0" fill="none" stroke="#603b31" stroke-width="5" stroke-linecap="round"/>
 </g>
-</svg></div><h2>WARRIOR EGG</h2><p>100 clicks</p></article>
-<article class="card"><div class="egg level-5"><svg viewBox="0 0 200 260" role="img" aria-label="Egg stage preview" xmlns="http://www.w3.org/2000/svg">
+<g class="face-champion">
+ <path d="M73 130q12-8 24 1M147 130q-12-8-24 1" fill="none" stroke="#302821" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 144q9-9 18 0v11q-9 7-18 0ZM125 144q9-9 18 0v11q-9 7-18 0Z" fill="#fffdf5" stroke="#574535" stroke-width="2"/>
+ <ellipse cx="88" cy="149" rx="4" ry="5" fill="#201b17"/><ellipse cx="138" cy="149" rx="4" ry="5" fill="#201b17"/>
+ <path d="M91 177q19 18 38 0" fill="none" stroke="#6d3428" stroke-width="5" stroke-linecap="round"/>
+ <path d="M96 183l5 5 5-4 5 4 5-5" fill="#fff5dc"/>
+</g>
+<g class="level-4-up">
+ <path d="M48 83Q56 31 110 20Q164 31 172 83L151 99Q110 77 69 99Z" fill="url(#steel)" stroke="#293943" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 24l12 34-12 13-12-13Z" fill="url(#gold)" stroke="#60491f" stroke-width="3"/>
+ <path d="M49 78L29 97 54 108M171 78l20 19-25 11" fill="url(#steel)" stroke="#293943" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M62 192l-8 23 22 12M158 192l8 23-22 12" fill="none" stroke="#293943" stroke-width="9" stroke-linecap="round"/>
+ <path d="M110 10Q95 0 93 21Q83 10 77 26Q96 28 110 24Q124 28 143 26Q137 10 127 21Q125 0 110 10Z" fill="url(#red)" stroke="#722b25" stroke-width="3"/>
+</g>
+<g class="level-5-up">
+ <path d="M110 2l12 22 25-10-5 30-32 13-32-13-5-30 25 10Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="110" cy="34" r="7" fill="#f8e8a2" stroke="#8b5b17" stroke-width="2"/>
+ <path d="M42 157L15 136 19 190 49 210 62 185Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M178 157l27-21-4 54-30 20-13-25Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M23 165l23 10M197 165l-23 10" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 186l8 17-8 18-8-18Z" fill="#e94d36" stroke="#682c22" stroke-width="3"/>
+ <path d="M87 229l23 11 23-11" fill="none" stroke="#f5d36c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 117l-15-43 9-4 24 43Z" fill="url(#steel)" stroke="#26353e" stroke-width="3"/>
+ <path d="M15 74l8-26 8 26Z" fill="#e3e8e8" stroke="#26353e" stroke-width="2"/>
+ <path d="M16 111l26 15" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg></div><h2>WARRIOR EGG</h2><p class="threshold">100 clicks</p><p class="description">Helmet, plume and serious battlefield credentials.</p></article>
+<article class="card"><div class="egg level-5"><svg class="egg" viewBox="0 0 220 270" role="img" aria-label="War Egg stage illustration" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="shell" cx="34%" cy="24%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#f3e8ce"/><stop offset=".84" stop-color="#ddc79e"/><stop offset="1" stop-color="#b69b6d"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e5"/><stop offset=".48" stop-color="#788994"/><stop offset="1" stop-color="#394852"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#d8a832"/><stop offset="1" stop-color="#8b5b17"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e85c42"/><stop offset="1" stop-color="#81251f"/></linearGradient>
 </defs>
-<path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="url(#shell)"/>
-<path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
-<path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
-<g id="tough-upgrade">
- <path d="M100 8C63 8 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 8 100 8Z" fill="none" stroke="#8b7655" stroke-width="5" opacity=".9"/>
- <path d="M48 174Q100 199 152 174" fill="none" stroke="#a38b62" stroke-width="3" opacity=".7"/>
+<!-- The egg remains the same recognisable shape at every rank. -->
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#b69b6d" stroke-width="2"/>
+<path d="M80 34C55 72 43 120 44 166c1 39 15 67 39 83-31-8-49-37-49-81C34 111 55 54 80 34Z" fill="#fff" opacity=".32"/>
+<g class="level-1-up">
+ <path d="M110 12C72 12 34 98 34 166c0 54 30 88 76 88s76-34 76-88C186 98 148 12 110 12Z" fill="none" stroke="#8b7655" stroke-width="6"/>
+ <path d="M65 84l-12 17 13 7-8 17M157 75l-10 15 12 8-8 13M70 204l13-8 8 11" fill="none" stroke="#a58b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M70 185Q110 205 150 185" fill="none" stroke="#a58b62" stroke-width="3"/>
 </g>
-<g id="armour-upgrade">
- <path d="M38 119Q55 105 73 119L68 190Q51 202 37 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M162 119Q145 105 127 119L132 190Q149 202 163 185Z" fill="#77818a" stroke="#343c43" stroke-width="4"/>
- <path d="M43 139L68 145M157 139L132 145" stroke="#c7d0d5" stroke-width="4" stroke-linecap="round"/>
- <path d="M50 190Q100 215 150 190" fill="none" stroke="#424b52" stroke-width="8" stroke-linecap="round"/>
+<g class="level-2-up">
+ <path d="M43 143Q58 125 81 140L76 206Q55 219 39 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M177 143Q162 125 139 140L144 206Q165 219 181 194Z" fill="url(#steel)" stroke="#303e48" stroke-width="4"/>
+ <path d="M48 158l25 8M172 158l-25 8" stroke="#e3e9e9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M75 181Q110 163 145 181L139 226Q110 246 81 226Z" fill="url(#steel)" stroke="#303e48" stroke-width="5"/>
+ <path d="M110 181l10 20-10 18-10-18Z" fill="url(#gold)" stroke="#5c4827" stroke-width="2"/>
+ <path d="M88 229l22 9 22-9" fill="none" stroke="#dce3e5" stroke-width="3"/>
 </g>
-<g id="fighter-upgrade">
- <path d="M62 108Q76 96 91 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <path d="M109 108Q124 96 138 108" fill="none" stroke="#514238" stroke-width="6" stroke-linecap="round"/>
- <ellipse cx="78" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="122" cy="126" rx="12" ry="15" fill="#fffdf5" stroke="#786c5b" stroke-width="2"/>
- <ellipse cx="81" cy="128" rx="5" ry="7" fill="#302a27"/>
- <ellipse cx="125" cy="128" rx="5" ry="7" fill="#302a27"/>
- <circle cx="83" cy="125" r="2" fill="#fff"/>
- <circle cx="127" cy="125" r="2" fill="#fff"/>
- <path d="M88 158Q100 165 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="level-3-up">
+ <path d="M39 145L22 130 25 165 47 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M181 145L198 130 195 165 173 177Z" fill="#596b75" stroke="#293740" stroke-width="4"/>
+ <path d="M39 145l-13-19 23 6M181 145l13-19-23 6" fill="none" stroke="#d3dadd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M76 185Q110 169 144 185L139 228Q110 245 81 228Z" fill="#596b75" stroke="#293740" stroke-width="5"/>
+ <path d="M89 195l21 8 21-8M110 204v25" fill="none" stroke="#c5d0d4" stroke-width="3"/>
 </g>
-<g id="warrior-face">
- <path d="M62 109L91 116M138 109L109 116" fill="none" stroke="#40332e" stroke-width="7" stroke-linecap="round"/>
- <path d="M88 158Q100 150 112 158" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-recruit">
+ <ellipse cx="85" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="135" cy="137" rx="11" ry="14" fill="#fffdf5" stroke="#756b5b" stroke-width="2"/>
+ <ellipse cx="88" cy="141" rx="4.5" ry="6" fill="#292522"/><ellipse cx="138" cy="141" rx="4.5" ry="6" fill="#292522"/>
+ <circle cx="89" cy="137" r="2" fill="#fff"/><circle cx="139" cy="137" r="2" fill="#fff"/>
+ <path d="M76 119q9-7 18 0M126 119q9-7 18 0" fill="none" stroke="#655344" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="110" cy="174" rx="6" ry="8" fill="none" stroke="#875a49" stroke-width="3"/>
 </g>
-<g id="champion-face">
- <path d="M64 109Q78 101 91 112M136 109Q122 101 109 112" fill="none" stroke="#40332e" stroke-width="6" stroke-linecap="round"/>
- <path d="M88 156Q101 166 114 153" fill="none" stroke="#704b3c" stroke-width="4" stroke-linecap="round"/>
+<g class="face-veteran">
+ <path d="M72 124l25 7M148 124l-25 7" stroke="#463a32" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="85" cy="140" rx="10" ry="12" fill="#fffdf5"/><ellipse cx="135" cy="140" rx="10" ry="12" fill="#fffdf5"/>
+ <ellipse cx="88" cy="142" rx="4" ry="6" fill="#292522"/><ellipse cx="138" cy="142" rx="4" ry="6" fill="#292522"/>
+ <path d="M94 176q16 8 32 0" fill="none" stroke="#754b3d" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="warrior-upgrade">
- <path d="M43 69Q100 5 157 69L145 91Q100 66 55 91Z" fill="#687782" stroke="#303b43" stroke-width="5"/>
- <path d="M100 17L111 47L100 58L89 47Z" fill="#d7b65d" stroke="#66512a" stroke-width="3"/>
- <path d="M42 75L28 91L52 96M158 75L172 91L148 96" fill="#687782" stroke="#303b43" stroke-width="4"/>
- <path d="M65 201L100 215L135 201" fill="none" stroke="#303b43" stroke-width="9" stroke-linecap="round"/>
+<g class="face-fighter">
+ <path d="M70 124l27 12M150 124l-27 12" stroke="#382f2b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M76 139q10-11 19 0v12q-10 8-19 0ZM125 139q10-11 19 0v12q-10 8-19 0Z" fill="#fffdf5" stroke="#64584c" stroke-width="2"/>
+ <ellipse cx="87" cy="145" rx="4" ry="6" fill="#211e1c"/><ellipse cx="137" cy="145" rx="4" ry="6" fill="#211e1c"/>
+ <path d="M94 178l8-5 8 5 8-5 8 5" fill="none" stroke="#633c32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g id="champion-upgrade">
- <path d="M100 4L108 23L129 13L125 39L100 49L75 39L71 13L92 23Z" fill="#e3b844" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="100" cy="30" r="5" fill="#f7eee0"/>
- <path d="M31 163L18 149L20 181L42 193M169 163L182 149L180 181L158 193" fill="#d7b65d" stroke="#72521b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M82 225L100 235L118 225" fill="none" stroke="#e3b844" stroke-width="6" stroke-linecap="round"/>
+<g class="face-warrior">
+ <path d="M73 132l23 7M147 132l-23 7" stroke="#332c28" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 145q9-8 17 0v10q-9 7-17 0ZM125 145q9-8 17 0v10q-9 7-17 0Z" fill="#fffdf5" stroke="#594c40" stroke-width="2"/>
+ <ellipse cx="88" cy="150" rx="4" ry="5" fill="#201d1b"/><ellipse cx="138" cy="150" rx="4" ry="5" fill="#201d1b"/>
+ <path d="M94 181q16 10 32 0" fill="none" stroke="#603b31" stroke-width="5" stroke-linecap="round"/>
 </g>
-</svg></div><h2>ARENA CHAMPION</h2><p>200 clicks</p></article>
-</main>
+<g class="face-champion">
+ <path d="M73 130q12-8 24 1M147 130q-12-8-24 1" fill="none" stroke="#302821" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 144q9-9 18 0v11q-9 7-18 0ZM125 144q9-9 18 0v11q-9 7-18 0Z" fill="#fffdf5" stroke="#574535" stroke-width="2"/>
+ <ellipse cx="88" cy="149" rx="4" ry="5" fill="#201b17"/><ellipse cx="138" cy="149" rx="4" ry="5" fill="#201b17"/>
+ <path d="M91 177q19 18 38 0" fill="none" stroke="#6d3428" stroke-width="5" stroke-linecap="round"/>
+ <path d="M96 183l5 5 5-4 5 4 5-5" fill="#fff5dc"/>
+</g>
+<g class="level-4-up">
+ <path d="M48 83Q56 31 110 20Q164 31 172 83L151 99Q110 77 69 99Z" fill="url(#steel)" stroke="#293943" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 24l12 34-12 13-12-13Z" fill="url(#gold)" stroke="#60491f" stroke-width="3"/>
+ <path d="M49 78L29 97 54 108M171 78l20 19-25 11" fill="url(#steel)" stroke="#293943" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M62 192l-8 23 22 12M158 192l8 23-22 12" fill="none" stroke="#293943" stroke-width="9" stroke-linecap="round"/>
+ <path d="M110 10Q95 0 93 21Q83 10 77 26Q96 28 110 24Q124 28 143 26Q137 10 127 21Q125 0 110 10Z" fill="url(#red)" stroke="#722b25" stroke-width="3"/>
+</g>
+<g class="level-5-up">
+ <path d="M110 2l12 22 25-10-5 30-32 13-32-13-5-30 25 10Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="110" cy="34" r="7" fill="#f8e8a2" stroke="#8b5b17" stroke-width="2"/>
+ <path d="M42 157L15 136 19 190 49 210 62 185Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M178 157l27-21-4 54-30 20-13-25Z" fill="url(#gold)" stroke="#684516" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M23 165l23 10M197 165l-23 10" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 186l8 17-8 18-8-18Z" fill="#e94d36" stroke="#682c22" stroke-width="3"/>
+ <path d="M87 229l23 11 23-11" fill="none" stroke="#f5d36c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 117l-15-43 9-4 24 43Z" fill="url(#steel)" stroke="#26353e" stroke-width="3"/>
+ <path d="M15 74l8-26 8 26Z" fill="#e3e8e8" stroke="#26353e" stroke-width="2"/>
+ <path d="M16 111l26 15" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg></div><h2>ARENA CHAMPION</h2><p class="threshold">200 clicks</p><p class="description">Gold, glory and a completely unreasonable weapon.</p></article></main>
 <nav><a href="./">Back to the game</a></nav>
 </body>
 </html>

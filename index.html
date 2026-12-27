@@ -19,6 +19,8 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
 .info{position:fixed;z-index:10;top:16px;right:16px;min-width:150px;padding:12px 16px;border:2px solid #ddd;border-radius:8px;background:#302f2d;color:#fff;text-align:center;box-shadow:0 3px 16px rgb(0 0 0 / .3)}
 .click-count{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .rank{margin-top:5px;font-size:13px;font-weight:700}
+.upgrade-notice{max-height:0;margin-top:0;overflow:hidden;opacity:0;transform:translateY(5px);color:#e8d9b5;font-size:12px;font-weight:900;letter-spacing:1.8px;transition:max-height .2s ease,margin-top .2s ease,opacity .2s ease,transform .2s ease}
+.upgrade-notice.is-visible{max-height:24px;margin-top:8px;opacity:1;transform:translateY(0)}
 .progress{height:5px;margin-top:9px;overflow:hidden;border-radius:5px;background:#555}
 .progress-fill{height:100%;width:0;background:#e8d9b5;transition:width .22s cubic-bezier(.2,.75,.25,1)}
 
@@ -40,6 +42,7 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
 <div class="info" aria-live="polite">
  <div class="click-count">CLICKS: <span id="clicks">0</span></div>
  <div class="rank" id="rank">EGG</div>
+ <div class="upgrade-notice" id="upgradeNotice" aria-hidden="true"></div>
  <div class="progress"><div class="progress-fill" id="progress"></div></div>
 </div>
 <div class="stage">
@@ -183,6 +186,19 @@ function updateTraining(){
  currentLevel=level;
  return level;
 }
+let upgradeNoticeTimer=null;
+function showUpgradeNotification(){
+ const notice=document.querySelector('#upgradeNotice');
+ notice.textContent='UPGRADE: '+ranks[currentLevel].name;
+ notice.classList.add('is-visible');
+ notice.setAttribute('aria-hidden','false');
+ if(upgradeNoticeTimer!==null)clearTimeout(upgradeNoticeTimer);
+ upgradeNoticeTimer=setTimeout(()=>{
+  notice.classList.remove('is-visible');
+  notice.setAttribute('aria-hidden','true');
+  upgradeNoticeTimer=null;
+ },1600);
+}
 function showTrainingFeedback(rankedUp){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  clickDisplay.animate(
@@ -190,6 +206,7 @@ function showTrainingFeedback(rankedUp){
   {duration:180,easing:'ease-out'}
  );
  if(rankedUp){
+  showUpgradeNotification();
   rankDisplay.animate(
    [{transform:'scale(1)',color:'#fff'},{transform:'scale(1.13)',color:'#e8d9b5',offset:.45},{transform:'scale(1)',color:'#fff'}],
    {duration:520,easing:'cubic-bezier(.2,.8,.2,1)'}

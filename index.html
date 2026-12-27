@@ -3,28 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17152a">
+<meta name="theme-color" content="#202020">
 <title>An Egg</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{width:100%;height:100%;margin:0}
-body{display:grid;place-items:center;overflow:hidden;background:#202020}
-.stage{position:relative;width:min(78vw,340px);height:min(78vh,410px);min-height:330px;display:grid;place-items:start center;isolation:isolate}
-.stage::before{animation:tripPlatform 1.2s ease-in-out both}
-body.tripping .stage::after{animation:tripPlatform 1.2s ease-in-out reverse both}
-.stage::before{content:"";position:absolute;z-index:0;bottom:12px;left:50%;width:108%;height:88px;transform:translateX(-50%) rotate(-7deg);border:1px solid rgb(255 255 255 / .24);border-radius:38% 62% 27% 73% / 58% 39% 61% 42%;background:linear-gradient(130deg,#f0a17e 0%,#a85f86 27%,#596b91 64%,#3c9b9b 100%);box-shadow:0 30px 45px rgb(0 0 0 / .4),inset 0 7px 15px rgb(255 255 255 / .35)}
-.stage::after{content:"";position:absolute;z-index:1;bottom:59px;left:50%;width:78%;height:34px;transform:translateX(-50%) rotate(4deg);border:1px solid rgb(255 255 255 / .42);border-radius:63% 37% 54% 46% / 46% 58% 42% 54%;background:linear-gradient(100deg,#f2d5b5,#b4c8cb 48%,#7e8eb5);box-shadow:0 7px 16px rgb(0 0 0 / .3),inset 0 4px 8px rgb(255 255 255 / .6)}
+body{display:grid;place-items:center;overflow:hidden;background:#202020;font-family:system-ui,sans-serif}
+.stage{position:relative;width:min(78vw,340px);height:min(78vh,410px);min-height:330px;display:grid;place-items:start center}
+.stage::before{content:"";position:absolute;z-index:0;bottom:12px;left:50%;width:108%;height:88px;transform:translateX(-50%) rotate(-7deg);border:1px solid rgb(255 255 255 / .18);border-radius:38% 62% 27% 73% / 58% 39% 61% 42%;background:linear-gradient(130deg,#777 0%,#555 55%,#383838 100%);box-shadow:0 30px 45px rgb(0 0 0 / .4),inset 0 7px 15px rgb(255 255 255 / .12)}
+.stage::after{content:"";position:absolute;z-index:1;bottom:59px;left:50%;width:78%;height:34px;transform:translateX(-50%) rotate(4deg);border:1px solid rgb(255 255 255 / .25);border-radius:63% 37% 54% 46% / 46% 58% 42% 54%;background:linear-gradient(100deg,#aaa,#777 48%,#555);box-shadow:0 7px 16px rgb(0 0 0 / .3),inset 0 4px 8px rgb(255 255 255 / .2)}
 .egg{position:absolute;z-index:2;bottom:68px;width:min(54vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(0 0 0 / .25));-webkit-tap-highlight-color:transparent;outline:none}
 .egg:focus,.egg:focus-visible{outline:none}
 .egg.is-rattling{pointer-events:none;cursor:default}
 @media(max-height:420px){.stage{transform:scale(.78)}}
-.click-count{position:fixed;z-index:10;top:16px;right:16px;min-width:104px;padding:12px 16px;border:2px solid #e4d9ff;border-radius:8px;background:#302b46;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 3px 16px rgb(0 0 0 / .3)}
+.info{position:fixed;z-index:10;top:16px;right:16px;min-width:150px;padding:12px 16px;border:2px solid #ddd;border-radius:8px;background:#302f2d;color:#fff;text-align:center;box-shadow:0 3px 16px rgb(0 0 0 / .3)}
+.click-count{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.rank{margin-top:5px;font-size:13px;font-weight:700}
+.progress{height:5px;margin-top:9px;overflow:hidden;border-radius:5px;background:#555}
+.progress-fill{height:100%;width:0;background:#e8d9b5;transition:width .15s linear}
 </style>
 </head>
 <body>
-<div class="click-count" aria-live="polite">CLICKS: <span id="clicks">0</span></div>
+<div class="info" aria-live="polite">
+ <div class="click-count">CLICKS: <span id="clicks">0</span></div>
+ <div class="rank" id="rank">EGG</div>
+ <div class="progress"><div class="progress-fill" id="progress"></div></div>
+</div>
 <div class="stage">
-<svg class="egg" viewBox="0 0 200 260" role="img" aria-label="A single egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
+<svg class="egg" viewBox="0 0 200 260" role="button" aria-label="Train the egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
 <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -36,19 +42,36 @@ body.tripping .stage::after{animation:tripPlatform 1.2s ease-in-out reverse both
 </div>
 <script>
 const egg=document.querySelector('.egg');
-let rattle;
+const ranks=[
+ {name:'EGG',at:0},
+ {name:'WOBBLY EGG',at:10},
+ {name:'TOUGH EGG',at:25},
+ {name:'FIGHTING EGG',at:50},
+ {name:'WARRIOR EGG',at:100},
+ {name:'ULTIMATE EGG',at:200}
+];
+let rattle=null;
 let clicks=0;
+function updateTraining(){
+ let level=0;
+ for(let i=0;i<ranks.length;i++){if(clicks>=ranks[i].at)level=i;}
+ document.querySelector('#rank').textContent=ranks[level].name;
+ const next=ranks[level+1];
+ const fill=next?((clicks-ranks[level].at)/(next.at-ranks[level].at))*100:100;
+ document.querySelector('#progress').style.width=Math.min(100,fill)+'%';
+}
 function wobble(){
  if(rattle&&rattle.playState==='running')return;
  const frames=[{transform:'rotate(0deg) translate(0,0)'}];
- const steps=Array.from({length:15},(_,i)=>{
-  const progress=(i+1)/16,fade=1-progress;
+ for(let i=0;i<15;i++){
+  const progress=(i+1)/16;
+  const fade=1-progress;
   const angle=(Math.random()*2-1)*30*fade;
   const x=(Math.random()*2-1)*9*fade;
   const y=(Math.random()*2-1)*6*fade;
-  return {offset:progress,transform:`translate(${x}px,${y}px) rotate(${angle}deg)`};
- });
- frames.push(...steps,{transform:'rotate(0deg) translate(0,0)'});
+  frames.push({offset:progress,transform:'translate('+x+'px,'+y+'px) rotate('+angle+'deg)'});
+ }
+ frames.push({transform:'rotate(0deg) translate(0,0)'});
  egg.classList.add('is-rattling');
  rattle=egg.animate(frames,{duration:650+Math.random()*450,easing:'linear',iterations:1});
  rattle.finished.then(()=>{
@@ -56,13 +79,17 @@ function wobble(){
   rattle=null;
  });
 }
-egg.addEventListener('click',()=>{
+function train(){
  if(rattle&&rattle.playState==='running')return;
  clicks++;
  document.querySelector('#clicks').textContent=clicks;
+ updateTraining();
  wobble();
+}
+egg.addEventListener('click',train);
+egg.addEventListener('keydown',event=>{
+ if(event.key==='Enter'||event.key===' '){event.preventDefault();train();}
 });
-egg.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&(!rattle||rattle.playState!=='running')){event.preventDefault();clicks++;document.querySelector('#clicks').textContent=clicks;wobble();}});
 </script>
 </body>
 </html>

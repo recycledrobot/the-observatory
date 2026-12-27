@@ -2,7 +2,7 @@
 
 ## Project direction
 
-**An Egg** is a simple, daft egg-training game with a clear long-term destination: a roster of increasingly formidable War Eggs, eventually ready to fight in an arena.
+**An Egg** is a focused egg-training game with a clear long-term destination: a roster of increasingly formidable War Eggs, eventually ready to fight in an arena.
 
 The player starts with one ordinary egg and trains it through clicks. Training changes the egg's appearance and rank. The long-term ambition is player-versus-player (PvP) egg combat.
 
@@ -56,8 +56,10 @@ The rank thresholds are:
 - Equipment must fit the egg's shape and be readable at the game's display size.
 - Use a coherent armour style across the stages, with increasing quality and detail.
 - Make the stages distinct enough that a player can recognise the rank from the artwork.
-- Facial features must fit within the egg and remain legible. Expressions should develop with the character's growing confidence.
+- Facial features must fit within the egg and remain legible. Use restrained, focused expressions; avoid oversized cartoon eyes, smiles and comic exaggeration.
+- The overall tone is serious and battle-ready. Use convincing fitted armour, darker forged metal, restrained bronze and deep red accents rather than bright, toy-like decoration.
 - The Arena Champion should feel like the culmination of the progression, not just the ordinary egg with a crown.
+- Avoid silly or mascot-like styling. The eggs should look like formidable fighters while remaining unmistakably eggs.
 
 The six-stage showcase at `levels.html` should reflect the same visual designs used by the main game. It is a reference page, not a separate character-design system.
 

@@ -20,7 +20,7 @@ body{display:grid;place-items:center;overflow:hidden;background:#202020;font-fam
 .click-count{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .rank{margin-top:5px;font-size:13px;font-weight:700}
 .progress{height:5px;margin-top:9px;overflow:hidden;border-radius:5px;background:#555}
-.progress-fill{height:100%;width:0;background:#e8d9b5;transition:width .15s linear}
+.progress-fill{height:100%;width:0;background:#e8d9b5;transition:width .22s cubic-bezier(.2,.75,.25,1)}
 
 .egg .level-1-up,.egg .level-2-up,.egg .level-3-up,.egg .level-4-up,.egg .level-5-up,
 .egg .face-veteran,.egg .face-fighter,.egg .face-warrior,.egg .face-champion{display:none}
@@ -167,15 +167,38 @@ const ranks=[
 ];
 let rattle=null;
 let clicks=0;
+let currentLevel=0;
+const clickDisplay=document.querySelector('#clicks');
+const rankDisplay=document.querySelector('#rank');
+const progressDisplay=document.querySelector('#progress');
 function updateTraining(){
  let level=0;
  for(let i=0;i<ranks.length;i++){if(clicks>=ranks[i].at)level=i;}
- document.querySelector('#rank').textContent=ranks[level].name;
+ rankDisplay.textContent=ranks[level].name;
  egg.setAttribute('class','egg level-'+level);
  egg.setAttribute('aria-label','Train the '+ranks[level].name.toLowerCase());
  const next=ranks[level+1];
  const fill=next?((clicks-ranks[level].at)/(next.at-ranks[level].at))*100:100;
- document.querySelector('#progress').style.width=Math.min(100,fill)+'%';
+ progressDisplay.style.width=Math.min(100,fill)+'%';
+ currentLevel=level;
+ return level;
+}
+function showTrainingFeedback(rankedUp){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ clickDisplay.animate(
+  [{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],
+  {duration:180,easing:'ease-out'}
+ );
+ if(rankedUp){
+  rankDisplay.animate(
+   [{transform:'scale(1)',color:'#fff'},{transform:'scale(1.13)',color:'#e8d9b5',offset:.45},{transform:'scale(1)',color:'#fff'}],
+   {duration:520,easing:'cubic-bezier(.2,.8,.2,1)'}
+  );
+  progressDisplay.animate(
+   [{filter:'brightness(1)'},{filter:'brightness(1.9)'},{filter:'brightness(1)'}],
+   {duration:520,easing:'ease-out'}
+  );
+ }
 }
 function wobble(){
  if(rattle&&rattle.playState==='running')return;
@@ -207,9 +230,11 @@ function wobble(){
 }
 function train(){
  if(rattle&&rattle.playState==='running')return;
+ const previousLevel=currentLevel;
  clicks++;
- document.querySelector('#clicks').textContent=clicks;
- updateTraining();
+ clickDisplay.textContent=clicks;
+ const nextLevel=updateTraining();
+ showTrainingFeedback(nextLevel>previousLevel);
  wobble();
 }
 egg.addEventListener('click',train);

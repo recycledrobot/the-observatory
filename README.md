@@ -30,6 +30,7 @@ The main screen currently contains:
 - A rattle animation when the egg is trained.
 - A short input lock while the rattle animation is running.
 - Visual upgrades driven by the egg's training rank.
+- A brief upgrade notification when a new rank is reached.
 
 The click counter is essential. **Never remove it.**
 
@@ -89,7 +90,7 @@ Once the six designs are in place, review the complete training loop:
 - Is it obvious that clicking trains the egg?
 - Is the click count always visible?
 - Is progress to the next rank clear?
-- Does each rank-up feel noticeable?
+- Does each rank-up feel noticeable, with a clear upgrade notification?
 - Does the egg remain responsive without accepting clicks during its rattle?
 - Does the game remain simple and enjoyable?
 

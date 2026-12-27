@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3f0e8">
+<meta name="theme-color" content="#17152a">
 <title>An Egg</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{width:100%;height:100%;margin:0}
-body{display:grid;place-items:center;overflow:hidden;background:#f3f0e8}
-.egg{width:min(34vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(54 43 25 / .12));-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:none}
+body{display:grid;place-items:center;overflow:hidden;background:#17152a;background-image:radial-gradient(ellipse at 18% 20%,rgb(91 57 139 / .65),transparent 42%),radial-gradient(ellipse at 82% 75%,rgb(24 117 128 / .42),transparent 38%),radial-gradient(ellipse at 72% 12%,rgb(194 94 107 / .28),transparent 32%),linear-gradient(145deg,#17152a,#202b3d 55%,#17152a)}
+body::before{content:"";position:fixed;inset:-30%;pointer-events:none;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 52px,rgb(255 255 255 / .035) 53px 54px,transparent 55px 100px);transform:rotate(-18deg) scale(1.2)}
+.stage{position:relative;width:min(78vw,340px);height:min(78vh,410px);min-height:330px;display:grid;place-items:start center;isolation:isolate}
+.stage::before{content:"";position:absolute;z-index:0;bottom:12px;left:50%;width:100%;height:68px;transform:translateX(-50%);border:1px solid rgb(255 255 255 / .22);border-radius:50%;background:linear-gradient(180deg,#a7b4c8 0%,#65758e 48%,#303d57 100%);box-shadow:0 24px 38px rgb(0 0 0 / .38),inset 0 5px 10px rgb(255 255 255 / .35)}
+.stage::after{content:"";position:absolute;z-index:1;bottom:55px;left:50%;width:72%;height:36px;transform:translateX(-50%);border:1px solid rgb(255 255 255 / .32);border-radius:50%;background:linear-gradient(180deg,#d4dbe2,#8394aa 65%,#53647c);box-shadow:0 5px 12px rgb(0 0 0 / .25),inset 0 3px 7px rgb(255 255 255 / .55)}
+.egg{position:absolute;z-index:2;bottom:68px;width:min(54vw,210px);min-width:120px;aspect-ratio:.76;cursor:pointer;transform-origin:50% 88%;filter:drop-shadow(0 15px 12px rgb(0 0 0 / .25));-webkit-tap-highlight-color:transparent;outline:none}
 .egg:focus,.egg:focus-visible{outline:none}
 .egg.is-rattling{pointer-events:none;cursor:default}
-.click-count{position:fixed;z-index:10;top:16px;right:16px;min-width:104px;padding:12px 16px;border:2px solid #302b23;border-radius:8px;background:#302b23;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px rgb(0 0 0 / .18)}
+.click-count{position:fixed;z-index:10;top:16px;right:16px;min-width:104px;padding:12px 16px;border:2px solid #e4d9ff;border-radius:8px;background:#302b46;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 3px 16px rgb(0 0 0 / .3)}
+@media(max-height:420px){.stage{transform:scale(.78)}}
 </style>
 </head>
 <body>
 <div class="click-count" aria-live="polite">CLICKS: <span id="clicks">0</span></div>
+<div class="stage">
 <svg class="egg" viewBox="0 0 200 260" role="img" aria-label="A single egg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="shell" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#f5edda"/><stop offset=".82" stop-color="#e7d8b9"/><stop offset="1" stop-color="#cbb994"/></radialGradient>
@@ -26,6 +32,7 @@ body{display:grid;place-items:center;overflow:hidden;background:#f3f0e8}
 <path d="M72 35C50 66 38 111 39 153c1 39 14 65 34 78-26-7-42-32-42-72C31 103 51 53 72 35Z" fill="url(#shine)" opacity=".7"/>
 <path d="M100 9C63 9 25 91 25 157c0 57 31 91 75 91s75-34 75-91C175 91 137 9 100 9Z" fill="none" stroke="#c9b895" stroke-opacity=".45" stroke-width="1.5"/>
 </svg>
+</div>
 <script>
 const egg=document.querySelector('.egg');
 let rattle;

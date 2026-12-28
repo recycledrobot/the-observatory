@@ -200,7 +200,7 @@ function showTrainingFeedback(rankedUp){
 }
 function wobble(){
  if(rattle&&rattle.playState==='running')return;
- const level=Number((egg.getAttribute('class').match(/level-(\\d)/)||[])[1]||0);
+ const level=Number((egg.getAttribute('class').match(/level-(\d)/)||[])[1]||0);
  const settings=[
   {duration:280,variation:80,angle:30,x:9,y:6},
   {duration:230,variation:70,angle:25,x:7,y:5},

@@ -57,93 +57,76 @@ a{color:#e8d9b5}
  <linearGradient id="oxblood" x1="0" y1="0" x2="0" y2="1">
   <stop stop-color="#873e37"/><stop offset="1" stop-color="#3e1d1d"/>
  </linearGradient>
+ <linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#d8c7a0"/><stop offset=".45" stop-color="#ab9671"/><stop offset="1" stop-color="#6c5a3d"/>
+ </linearGradient>
+ <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#a38d68"/><stop offset=".5" stop-color="#776347"/><stop offset="1" stop-color="#453723"/>
+ </linearGradient>
+ <clipPath id="shape"><path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"/></clipPath>
 </defs>
 <!-- A single egg silhouette is retained throughout the training ranks. -->
-<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"
- fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
-<path d="M79 31C54 72 43 121 44 166c1 39 14 66 38 82-30-10-47-38-47-81C35 112 55 54 79 31Z"
- fill="#fff" opacity=".24"/>
-<path d="M151 43c17 38 25 81 23 119-1 33-10 57-26 73" fill="none" stroke="#76674f" stroke-width="2" opacity=".18"/>
-<!-- Hardened shell: the shell itself thickens, with natural repair seams. -->
-<g class="level-1-up">
- <path d="M110 15C75 15 39 99 39 166c0 49 27 80 71 80s71-31 71-80C181 99 145 15 110 15Z" fill="none" stroke="#887653" stroke-width="5" opacity=".8"/>
- <path d="M56 94l10 12-8 12 9 9M164 91l-10 12 8 12-9 10M67 205l12-8 8 9" fill="none" stroke="#766447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M52 178q58 17 116 0" fill="none" stroke="#a18b65" stroke-width="2" opacity=".8"/>
- <path d="M48 116l8-8M165 190l9-8" stroke="#f0e4c8" stroke-width="2"/>
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
+<path d="M79 36C57 72 46 118 46 156C38 112 54 64 79 36Z" fill="#fff" opacity=".45"/>
+<!-- Hardened: thicker rim and fine mineral repair seams. -->
+<g class="level-1-up" clip-path="url(#shape)">
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#8a7652" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+ <path d="M140 36l-9 17 6 12-11 17 3 10M131 53l-12 5M126 82l12 6" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M36 186l17 7 4 13 15 6M53 193l8-9" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M184 178l-13 9 2 12-12 10" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Armoured shell: overlapping shell-grown plates follow the egg's natural curve. -->
-<g class="level-2-up">
- <path d="M47 126Q62 115 79 128L73 174Q57 181 43 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M173 126Q158 115 141 128L147 174Q163 181 177 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M52 137q12-5 22 2M168 137q-12-5-22 2" fill="none" stroke="#e9ddc2" stroke-width="2"/>
- <path d="M69 179Q110 163 151 179L142 224Q110 241 78 224Z" fill="#9b8968" stroke="#69583e" stroke-width="4"/>
- <path d="M79 185Q110 173 141 185L134 217Q110 231 86 217Z" fill="none" stroke="#d2c19a" stroke-width="2"/>
- <path d="M110 181l9 19-9 18-9-18Z" fill="#705c3e" stroke="#d0bd91" stroke-width="2"/>
- <path d="M91 228q19 8 38 0" fill="none" stroke="#e3d4b2" stroke-width="2"/>
+<!-- Armoured: overlapping plates grown along the lower curve. -->
+<g class="level-2-up" clip-path="url(#shape)">
+ <path d="M20 180Q110 214 200 180V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 184Q110 218 200 184" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 201Q110 241 200 201V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 205Q110 245 200 205" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 222Q110 268 200 222V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 226Q110 272 200 226" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
 </g>
-<!-- Fighter shell: deeper ridges and reinforced overlapping growth, flush to the egg. -->
-<g class="level-3-up">
- <path d="M43 145Q55 128 70 139L64 190Q50 193 39 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M177 145Q165 128 150 139L156 190Q170 193 181 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M48 151q10-6 18 0M172 151q-10-6-18 0" fill="none" stroke="#d7c59c" stroke-width="2"/>
- <path d="M67 183Q110 164 153 183L143 229Q110 247 77 229Z" fill="#7e6b4d" stroke="#51442f" stroke-width="4"/>
- <path d="M78 190Q110 177 142 190L135 221Q110 237 85 221Z" fill="none" stroke="#c8b58b" stroke-width="2"/>
- <path d="M110 184l13 21-13 25-13-25Z" fill="#594831" stroke="#d2bd8e" stroke-width="2"/>
- <path d="M110 191v31" stroke="#ead9b2" stroke-width="2"/>
+<!-- Fighter: a higher flank plate and a forehead keel. -->
+<g class="level-3-up" clip-path="url(#shape)">
+ <path d="M20 154Q70 188 110 184Q150 188 200 154V180Q110 214 20 180Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M32 166Q73 191 110 188Q147 191 188 166" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 18Q123 64 110 108Q97 64 110 18Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 26V98" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 184V258" fill="none" stroke="#3f3220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-
-<!-- Warrior shell: a raised crown ridge grown from the shell, not a separate helmet. -->
-<g class="level-4-up">
- <path d="M53 103Q61 43 110 20Q159 43 167 103Q145 88 110 91Q75 88 53 103Z" fill="#9b8967" stroke="#5f5039" stroke-width="4" stroke-linejoin="round"/>
- <path d="M64 91Q78 50 110 31Q142 50 156 91" fill="none" stroke="#d9c9a5" stroke-width="3"/>
- <path d="M110 29Q99 48 110 68Q121 48 110 29Z" fill="#765c3d" stroke="#e0cfaa" stroke-width="2"/>
- <path d="M58 98Q110 79 162 98" fill="none" stroke="#4f4433" stroke-width="4"/>
- <path d="M76 198l-8 20 20 12M144 198l8 20-20 12" fill="none" stroke="#645238" stroke-width="5" stroke-linecap="round"/>
+<!-- Warrior: the crown of the shell thickens into raised ridges. -->
+<g class="level-4-up" clip-path="url(#shape)">
+ <path d="M0 0H220V122L180 104L154 119L132 101L110 125L88 101L66 119L40 104L0 122Z" fill="url(#deep)" stroke="#3a2e1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 9Q123 54 110 105Q97 54 110 9Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 16Q73 48 66 101Q90 63 97 16ZM123 16Q147 48 154 101Q130 63 123 16Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 32Q48 66 40 98Q65 69 80 32ZM140 32Q172 66 180 98Q155 69 140 32Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Arena Champion shell: layered natural ridges and fine mineral inlay. -->
-<g class="level-5-up">
- <path d="M110 11Q126 20 139 15Q137 42 110 58Q83 42 81 15Q94 20 110 11Z" fill="#8c7047" stroke="#493a28" stroke-width="3" stroke-linejoin="round"/>
- <path d="M110 20Q119 31 110 44Q101 31 110 20Z" fill="#a34d3e" stroke="#e0c28b" stroke-width="2"/>
- <path d="M45 151Q57 133 73 145L66 195Q52 199 40 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M175 151Q163 133 147 145L154 195Q168 199 180 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M50 161l17 8M170 161l-17 8" stroke="#e1c58f" stroke-width="2"/>
- <path d="M72 188Q110 169 148 188L139 230Q110 248 81 230Z" fill="#756044" stroke="#453925" stroke-width="4"/>
- <path d="M83 194Q110 182 137 194L131 222Q110 237 89 222Z" fill="none" stroke="#d6b77c" stroke-width="3"/>
- <path d="M110 190l10 16-10 18-10-18Z" fill="#a34d3e" stroke="#e4ca98" stroke-width="2"/>
- <path d="M110 197v19M92 231q18 8 36 0" fill="none" stroke="#e3c68e" stroke-width="3"/>
- <path d="M54 111l9-10M166 111l-9-10M58 205l10-7M162 205l-10-7" fill="none" stroke="#e0c28b" stroke-width="2"/>
+<!-- Champion: bronze inlay and deep red markings. -->
+<g class="level-5-up" clip-path="url(#shape)">
+ <path d="M0 116L40 98L66 113L88 95L110 119L132 95L154 113L180 98L220 116" fill="none" stroke="url(#bronze)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 180Q110 214 200 180M20 201Q110 241 200 201M20 222Q110 268 200 222M20 154Q70 188 110 184Q150 188 200 154" fill="none" stroke="url(#bronze)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M41 135l22 17M39 148l17 13M179 135l-22 17M181 148l-17 13" fill="none" stroke="url(#oxblood)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 30l9 24-9 30-9-30Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 194l10 16-10 20-10-20Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Recruit: restrained, focused expression rather than a cartoon face. -->
-<g class="face-recruit" fill="#282722">
- <path d="M70 130l27 7-2 5-27-7ZM150 130l-27 7 2 5 27-7Z"/>
- <path d="M77 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M125 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M97 177q13 4 26 0" fill="none" stroke="#6f5143" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#5c4d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Eyes only: they stay clear of every plate. -->
+<g class="face-recruit">
+<g fill="#2a2721"><ellipse cx="87" cy="142" rx="5.5" ry="7"/><ellipse cx="133" cy="142" rx="5.5" ry="7"/></g>
+ <circle cx="89" cy="139" r="1.8" fill="#fff"/><circle cx="135" cy="139" r="1.8" fill="#fff"/>
 </g>
-<!-- Veteran: narrower eyes and a more deliberate, stern brow. -->
 <g class="face-veteran">
- <path d="M70 128l28 9-2 5-28-9ZM150 128l-28 9 2 5 28-9Z" fill="#282722"/>
- <path d="M77 144q10-5 18 0l-2 6q-8 4-16 0ZM125 144q10-5 18 0l-2 6q-8 4-16 0Z" fill="#292722"/>
- <path d="M98 178h24" stroke="#68483b" stroke-width="3" stroke-linecap="round"/>
- <path d="M110 164v7" stroke="#9a8063" stroke-width="2" opacity=".55"/>
+ <path d="M78 139L97 141Q95 150 87 150Q79 149 78 139ZM142 139L123 141Q125 150 133 150Q141 149 142 139Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Fighter: hard-set eyes, no smile. -->
 <g class="face-fighter">
- <path d="M68 126l31 11-3 6-30-11ZM152 126l-31 11 3 6 30-11Z" fill="#211f1d"/>
- <path d="M76 144q11-6 20 0l-3 7q-8 4-17 0ZM124 144q11-6 20 0l-3 7q-8 4-17 0Z" fill="#262321"/>
- <path d="M99 178l11-2 11 2" fill="none" stroke="#563b32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M74 134L99 143Q94 151 84 148Q77 145 74 134ZM146 134L121 143Q126 151 136 148Q143 145 146 134Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="144" r="1.7" fill="#fff"/><circle cx="133" cy="144" r="1.7" fill="#fff"/>
 </g>
-<!-- Warrior: close helmet brow and shadowed eye openings. -->
 <g class="face-warrior">
- <path d="M73 136l25 7-2 6-25-7ZM147 136l-25 7 2 6 25-7Z" fill="#211f1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#171b1d"/>
- <path d="M99 180h22" stroke="#51372f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M72 133L101 144Q95 152 84 149Q75 145 72 133ZM148 133L119 144Q125 152 136 149Q145 145 148 133Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#e8d9b5"/><circle cx="133" cy="145" r="1.7" fill="#e8d9b5"/>
 </g>
-<!-- Champion: composed, intimidating expression. -->
 <g class="face-champion">
- <path d="M72 135l27 7-2 6-27-7ZM148 135l-27 7 2 6 27-7Z" fill="#171b1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#101719"/>
- <path d="M98 180q12 3 24 0" fill="none" stroke="#49332d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M70 132L102 144Q95 153 83 150Q73 145 70 132ZM150 132L118 144Q125 153 137 150Q147 145 150 132Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#ffc865"/><circle cx="133" cy="145" r="1.7" fill="#ffc865"/>
 </g>
 
 </svg></div><h2>EGG</h2><p class="threshold">0 clicks</p><p class="description">A nervous recruit. No armour. No idea what is coming.</p></article>
@@ -166,93 +149,76 @@ a{color:#e8d9b5}
  <linearGradient id="oxblood" x1="0" y1="0" x2="0" y2="1">
   <stop stop-color="#873e37"/><stop offset="1" stop-color="#3e1d1d"/>
  </linearGradient>
+ <linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#d8c7a0"/><stop offset=".45" stop-color="#ab9671"/><stop offset="1" stop-color="#6c5a3d"/>
+ </linearGradient>
+ <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#a38d68"/><stop offset=".5" stop-color="#776347"/><stop offset="1" stop-color="#453723"/>
+ </linearGradient>
+ <clipPath id="shape"><path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"/></clipPath>
 </defs>
 <!-- A single egg silhouette is retained throughout the training ranks. -->
-<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"
- fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
-<path d="M79 31C54 72 43 121 44 166c1 39 14 66 38 82-30-10-47-38-47-81C35 112 55 54 79 31Z"
- fill="#fff" opacity=".24"/>
-<path d="M151 43c17 38 25 81 23 119-1 33-10 57-26 73" fill="none" stroke="#76674f" stroke-width="2" opacity=".18"/>
-<!-- Hardened shell: the shell itself thickens, with natural repair seams. -->
-<g class="level-1-up">
- <path d="M110 15C75 15 39 99 39 166c0 49 27 80 71 80s71-31 71-80C181 99 145 15 110 15Z" fill="none" stroke="#887653" stroke-width="5" opacity=".8"/>
- <path d="M56 94l10 12-8 12 9 9M164 91l-10 12 8 12-9 10M67 205l12-8 8 9" fill="none" stroke="#766447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M52 178q58 17 116 0" fill="none" stroke="#a18b65" stroke-width="2" opacity=".8"/>
- <path d="M48 116l8-8M165 190l9-8" stroke="#f0e4c8" stroke-width="2"/>
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
+<path d="M79 36C57 72 46 118 46 156C38 112 54 64 79 36Z" fill="#fff" opacity=".45"/>
+<!-- Hardened: thicker rim and fine mineral repair seams. -->
+<g class="level-1-up" clip-path="url(#shape)">
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#8a7652" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+ <path d="M140 36l-9 17 6 12-11 17 3 10M131 53l-12 5M126 82l12 6" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M36 186l17 7 4 13 15 6M53 193l8-9" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M184 178l-13 9 2 12-12 10" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Armoured shell: overlapping shell-grown plates follow the egg's natural curve. -->
-<g class="level-2-up">
- <path d="M47 126Q62 115 79 128L73 174Q57 181 43 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M173 126Q158 115 141 128L147 174Q163 181 177 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M52 137q12-5 22 2M168 137q-12-5-22 2" fill="none" stroke="#e9ddc2" stroke-width="2"/>
- <path d="M69 179Q110 163 151 179L142 224Q110 241 78 224Z" fill="#9b8968" stroke="#69583e" stroke-width="4"/>
- <path d="M79 185Q110 173 141 185L134 217Q110 231 86 217Z" fill="none" stroke="#d2c19a" stroke-width="2"/>
- <path d="M110 181l9 19-9 18-9-18Z" fill="#705c3e" stroke="#d0bd91" stroke-width="2"/>
- <path d="M91 228q19 8 38 0" fill="none" stroke="#e3d4b2" stroke-width="2"/>
+<!-- Armoured: overlapping plates grown along the lower curve. -->
+<g class="level-2-up" clip-path="url(#shape)">
+ <path d="M20 180Q110 214 200 180V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 184Q110 218 200 184" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 201Q110 241 200 201V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 205Q110 245 200 205" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 222Q110 268 200 222V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 226Q110 272 200 226" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
 </g>
-<!-- Fighter shell: deeper ridges and reinforced overlapping growth, flush to the egg. -->
-<g class="level-3-up">
- <path d="M43 145Q55 128 70 139L64 190Q50 193 39 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M177 145Q165 128 150 139L156 190Q170 193 181 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M48 151q10-6 18 0M172 151q-10-6-18 0" fill="none" stroke="#d7c59c" stroke-width="2"/>
- <path d="M67 183Q110 164 153 183L143 229Q110 247 77 229Z" fill="#7e6b4d" stroke="#51442f" stroke-width="4"/>
- <path d="M78 190Q110 177 142 190L135 221Q110 237 85 221Z" fill="none" stroke="#c8b58b" stroke-width="2"/>
- <path d="M110 184l13 21-13 25-13-25Z" fill="#594831" stroke="#d2bd8e" stroke-width="2"/>
- <path d="M110 191v31" stroke="#ead9b2" stroke-width="2"/>
+<!-- Fighter: a higher flank plate and a forehead keel. -->
+<g class="level-3-up" clip-path="url(#shape)">
+ <path d="M20 154Q70 188 110 184Q150 188 200 154V180Q110 214 20 180Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M32 166Q73 191 110 188Q147 191 188 166" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 18Q123 64 110 108Q97 64 110 18Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 26V98" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 184V258" fill="none" stroke="#3f3220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-
-<!-- Warrior shell: a raised crown ridge grown from the shell, not a separate helmet. -->
-<g class="level-4-up">
- <path d="M53 103Q61 43 110 20Q159 43 167 103Q145 88 110 91Q75 88 53 103Z" fill="#9b8967" stroke="#5f5039" stroke-width="4" stroke-linejoin="round"/>
- <path d="M64 91Q78 50 110 31Q142 50 156 91" fill="none" stroke="#d9c9a5" stroke-width="3"/>
- <path d="M110 29Q99 48 110 68Q121 48 110 29Z" fill="#765c3d" stroke="#e0cfaa" stroke-width="2"/>
- <path d="M58 98Q110 79 162 98" fill="none" stroke="#4f4433" stroke-width="4"/>
- <path d="M76 198l-8 20 20 12M144 198l8 20-20 12" fill="none" stroke="#645238" stroke-width="5" stroke-linecap="round"/>
+<!-- Warrior: the crown of the shell thickens into raised ridges. -->
+<g class="level-4-up" clip-path="url(#shape)">
+ <path d="M0 0H220V122L180 104L154 119L132 101L110 125L88 101L66 119L40 104L0 122Z" fill="url(#deep)" stroke="#3a2e1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 9Q123 54 110 105Q97 54 110 9Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 16Q73 48 66 101Q90 63 97 16ZM123 16Q147 48 154 101Q130 63 123 16Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 32Q48 66 40 98Q65 69 80 32ZM140 32Q172 66 180 98Q155 69 140 32Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Arena Champion shell: layered natural ridges and fine mineral inlay. -->
-<g class="level-5-up">
- <path d="M110 11Q126 20 139 15Q137 42 110 58Q83 42 81 15Q94 20 110 11Z" fill="#8c7047" stroke="#493a28" stroke-width="3" stroke-linejoin="round"/>
- <path d="M110 20Q119 31 110 44Q101 31 110 20Z" fill="#a34d3e" stroke="#e0c28b" stroke-width="2"/>
- <path d="M45 151Q57 133 73 145L66 195Q52 199 40 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M175 151Q163 133 147 145L154 195Q168 199 180 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M50 161l17 8M170 161l-17 8" stroke="#e1c58f" stroke-width="2"/>
- <path d="M72 188Q110 169 148 188L139 230Q110 248 81 230Z" fill="#756044" stroke="#453925" stroke-width="4"/>
- <path d="M83 194Q110 182 137 194L131 222Q110 237 89 222Z" fill="none" stroke="#d6b77c" stroke-width="3"/>
- <path d="M110 190l10 16-10 18-10-18Z" fill="#a34d3e" stroke="#e4ca98" stroke-width="2"/>
- <path d="M110 197v19M92 231q18 8 36 0" fill="none" stroke="#e3c68e" stroke-width="3"/>
- <path d="M54 111l9-10M166 111l-9-10M58 205l10-7M162 205l-10-7" fill="none" stroke="#e0c28b" stroke-width="2"/>
+<!-- Champion: bronze inlay and deep red markings. -->
+<g class="level-5-up" clip-path="url(#shape)">
+ <path d="M0 116L40 98L66 113L88 95L110 119L132 95L154 113L180 98L220 116" fill="none" stroke="url(#bronze)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 180Q110 214 200 180M20 201Q110 241 200 201M20 222Q110 268 200 222M20 154Q70 188 110 184Q150 188 200 154" fill="none" stroke="url(#bronze)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M41 135l22 17M39 148l17 13M179 135l-22 17M181 148l-17 13" fill="none" stroke="url(#oxblood)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 30l9 24-9 30-9-30Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 194l10 16-10 20-10-20Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Recruit: restrained, focused expression rather than a cartoon face. -->
-<g class="face-recruit" fill="#282722">
- <path d="M70 130l27 7-2 5-27-7ZM150 130l-27 7 2 5 27-7Z"/>
- <path d="M77 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M125 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M97 177q13 4 26 0" fill="none" stroke="#6f5143" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#5c4d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Eyes only: they stay clear of every plate. -->
+<g class="face-recruit">
+<g fill="#2a2721"><ellipse cx="87" cy="142" rx="5.5" ry="7"/><ellipse cx="133" cy="142" rx="5.5" ry="7"/></g>
+ <circle cx="89" cy="139" r="1.8" fill="#fff"/><circle cx="135" cy="139" r="1.8" fill="#fff"/>
 </g>
-<!-- Veteran: narrower eyes and a more deliberate, stern brow. -->
 <g class="face-veteran">
- <path d="M70 128l28 9-2 5-28-9ZM150 128l-28 9 2 5 28-9Z" fill="#282722"/>
- <path d="M77 144q10-5 18 0l-2 6q-8 4-16 0ZM125 144q10-5 18 0l-2 6q-8 4-16 0Z" fill="#292722"/>
- <path d="M98 178h24" stroke="#68483b" stroke-width="3" stroke-linecap="round"/>
- <path d="M110 164v7" stroke="#9a8063" stroke-width="2" opacity=".55"/>
+ <path d="M78 139L97 141Q95 150 87 150Q79 149 78 139ZM142 139L123 141Q125 150 133 150Q141 149 142 139Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Fighter: hard-set eyes, no smile. -->
 <g class="face-fighter">
- <path d="M68 126l31 11-3 6-30-11ZM152 126l-31 11 3 6 30-11Z" fill="#211f1d"/>
- <path d="M76 144q11-6 20 0l-3 7q-8 4-17 0ZM124 144q11-6 20 0l-3 7q-8 4-17 0Z" fill="#262321"/>
- <path d="M99 178l11-2 11 2" fill="none" stroke="#563b32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M74 134L99 143Q94 151 84 148Q77 145 74 134ZM146 134L121 143Q126 151 136 148Q143 145 146 134Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="144" r="1.7" fill="#fff"/><circle cx="133" cy="144" r="1.7" fill="#fff"/>
 </g>
-<!-- Warrior: close helmet brow and shadowed eye openings. -->
 <g class="face-warrior">
- <path d="M73 136l25 7-2 6-25-7ZM147 136l-25 7 2 6 25-7Z" fill="#211f1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#171b1d"/>
- <path d="M99 180h22" stroke="#51372f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M72 133L101 144Q95 152 84 149Q75 145 72 133ZM148 133L119 144Q125 152 136 149Q145 145 148 133Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#e8d9b5"/><circle cx="133" cy="145" r="1.7" fill="#e8d9b5"/>
 </g>
-<!-- Champion: composed, intimidating expression. -->
 <g class="face-champion">
- <path d="M72 135l27 7-2 6-27-7ZM148 135l-27 7 2 6 27-7Z" fill="#171b1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#101719"/>
- <path d="M98 180q12 3 24 0" fill="none" stroke="#49332d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M70 132L102 144Q95 153 83 150Q73 145 70 132ZM150 132L118 144Q125 153 137 150Q147 145 150 132Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#ffc865"/><circle cx="133" cy="145" r="1.7" fill="#ffc865"/>
 </g>
 
 </svg></div><h2>HARDENED EGG</h2><p class="threshold">10 clicks</p><p class="description">The shell thickens, with natural repair seams.</p></article>
@@ -275,93 +241,76 @@ a{color:#e8d9b5}
  <linearGradient id="oxblood" x1="0" y1="0" x2="0" y2="1">
   <stop stop-color="#873e37"/><stop offset="1" stop-color="#3e1d1d"/>
  </linearGradient>
+ <linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#d8c7a0"/><stop offset=".45" stop-color="#ab9671"/><stop offset="1" stop-color="#6c5a3d"/>
+ </linearGradient>
+ <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#a38d68"/><stop offset=".5" stop-color="#776347"/><stop offset="1" stop-color="#453723"/>
+ </linearGradient>
+ <clipPath id="shape"><path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"/></clipPath>
 </defs>
 <!-- A single egg silhouette is retained throughout the training ranks. -->
-<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"
- fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
-<path d="M79 31C54 72 43 121 44 166c1 39 14 66 38 82-30-10-47-38-47-81C35 112 55 54 79 31Z"
- fill="#fff" opacity=".24"/>
-<path d="M151 43c17 38 25 81 23 119-1 33-10 57-26 73" fill="none" stroke="#76674f" stroke-width="2" opacity=".18"/>
-<!-- Hardened shell: the shell itself thickens, with natural repair seams. -->
-<g class="level-1-up">
- <path d="M110 15C75 15 39 99 39 166c0 49 27 80 71 80s71-31 71-80C181 99 145 15 110 15Z" fill="none" stroke="#887653" stroke-width="5" opacity=".8"/>
- <path d="M56 94l10 12-8 12 9 9M164 91l-10 12 8 12-9 10M67 205l12-8 8 9" fill="none" stroke="#766447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M52 178q58 17 116 0" fill="none" stroke="#a18b65" stroke-width="2" opacity=".8"/>
- <path d="M48 116l8-8M165 190l9-8" stroke="#f0e4c8" stroke-width="2"/>
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
+<path d="M79 36C57 72 46 118 46 156C38 112 54 64 79 36Z" fill="#fff" opacity=".45"/>
+<!-- Hardened: thicker rim and fine mineral repair seams. -->
+<g class="level-1-up" clip-path="url(#shape)">
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#8a7652" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+ <path d="M140 36l-9 17 6 12-11 17 3 10M131 53l-12 5M126 82l12 6" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M36 186l17 7 4 13 15 6M53 193l8-9" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M184 178l-13 9 2 12-12 10" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Armoured shell: overlapping shell-grown plates follow the egg's natural curve. -->
-<g class="level-2-up">
- <path d="M47 126Q62 115 79 128L73 174Q57 181 43 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M173 126Q158 115 141 128L147 174Q163 181 177 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M52 137q12-5 22 2M168 137q-12-5-22 2" fill="none" stroke="#e9ddc2" stroke-width="2"/>
- <path d="M69 179Q110 163 151 179L142 224Q110 241 78 224Z" fill="#9b8968" stroke="#69583e" stroke-width="4"/>
- <path d="M79 185Q110 173 141 185L134 217Q110 231 86 217Z" fill="none" stroke="#d2c19a" stroke-width="2"/>
- <path d="M110 181l9 19-9 18-9-18Z" fill="#705c3e" stroke="#d0bd91" stroke-width="2"/>
- <path d="M91 228q19 8 38 0" fill="none" stroke="#e3d4b2" stroke-width="2"/>
+<!-- Armoured: overlapping plates grown along the lower curve. -->
+<g class="level-2-up" clip-path="url(#shape)">
+ <path d="M20 180Q110 214 200 180V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 184Q110 218 200 184" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 201Q110 241 200 201V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 205Q110 245 200 205" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 222Q110 268 200 222V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 226Q110 272 200 226" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
 </g>
-<!-- Fighter shell: deeper ridges and reinforced overlapping growth, flush to the egg. -->
-<g class="level-3-up">
- <path d="M43 145Q55 128 70 139L64 190Q50 193 39 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M177 145Q165 128 150 139L156 190Q170 193 181 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M48 151q10-6 18 0M172 151q-10-6-18 0" fill="none" stroke="#d7c59c" stroke-width="2"/>
- <path d="M67 183Q110 164 153 183L143 229Q110 247 77 229Z" fill="#7e6b4d" stroke="#51442f" stroke-width="4"/>
- <path d="M78 190Q110 177 142 190L135 221Q110 237 85 221Z" fill="none" stroke="#c8b58b" stroke-width="2"/>
- <path d="M110 184l13 21-13 25-13-25Z" fill="#594831" stroke="#d2bd8e" stroke-width="2"/>
- <path d="M110 191v31" stroke="#ead9b2" stroke-width="2"/>
+<!-- Fighter: a higher flank plate and a forehead keel. -->
+<g class="level-3-up" clip-path="url(#shape)">
+ <path d="M20 154Q70 188 110 184Q150 188 200 154V180Q110 214 20 180Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M32 166Q73 191 110 188Q147 191 188 166" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 18Q123 64 110 108Q97 64 110 18Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 26V98" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 184V258" fill="none" stroke="#3f3220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-
-<!-- Warrior shell: a raised crown ridge grown from the shell, not a separate helmet. -->
-<g class="level-4-up">
- <path d="M53 103Q61 43 110 20Q159 43 167 103Q145 88 110 91Q75 88 53 103Z" fill="#9b8967" stroke="#5f5039" stroke-width="4" stroke-linejoin="round"/>
- <path d="M64 91Q78 50 110 31Q142 50 156 91" fill="none" stroke="#d9c9a5" stroke-width="3"/>
- <path d="M110 29Q99 48 110 68Q121 48 110 29Z" fill="#765c3d" stroke="#e0cfaa" stroke-width="2"/>
- <path d="M58 98Q110 79 162 98" fill="none" stroke="#4f4433" stroke-width="4"/>
- <path d="M76 198l-8 20 20 12M144 198l8 20-20 12" fill="none" stroke="#645238" stroke-width="5" stroke-linecap="round"/>
+<!-- Warrior: the crown of the shell thickens into raised ridges. -->
+<g class="level-4-up" clip-path="url(#shape)">
+ <path d="M0 0H220V122L180 104L154 119L132 101L110 125L88 101L66 119L40 104L0 122Z" fill="url(#deep)" stroke="#3a2e1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 9Q123 54 110 105Q97 54 110 9Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 16Q73 48 66 101Q90 63 97 16ZM123 16Q147 48 154 101Q130 63 123 16Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 32Q48 66 40 98Q65 69 80 32ZM140 32Q172 66 180 98Q155 69 140 32Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Arena Champion shell: layered natural ridges and fine mineral inlay. -->
-<g class="level-5-up">
- <path d="M110 11Q126 20 139 15Q137 42 110 58Q83 42 81 15Q94 20 110 11Z" fill="#8c7047" stroke="#493a28" stroke-width="3" stroke-linejoin="round"/>
- <path d="M110 20Q119 31 110 44Q101 31 110 20Z" fill="#a34d3e" stroke="#e0c28b" stroke-width="2"/>
- <path d="M45 151Q57 133 73 145L66 195Q52 199 40 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M175 151Q163 133 147 145L154 195Q168 199 180 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M50 161l17 8M170 161l-17 8" stroke="#e1c58f" stroke-width="2"/>
- <path d="M72 188Q110 169 148 188L139 230Q110 248 81 230Z" fill="#756044" stroke="#453925" stroke-width="4"/>
- <path d="M83 194Q110 182 137 194L131 222Q110 237 89 222Z" fill="none" stroke="#d6b77c" stroke-width="3"/>
- <path d="M110 190l10 16-10 18-10-18Z" fill="#a34d3e" stroke="#e4ca98" stroke-width="2"/>
- <path d="M110 197v19M92 231q18 8 36 0" fill="none" stroke="#e3c68e" stroke-width="3"/>
- <path d="M54 111l9-10M166 111l-9-10M58 205l10-7M162 205l-10-7" fill="none" stroke="#e0c28b" stroke-width="2"/>
+<!-- Champion: bronze inlay and deep red markings. -->
+<g class="level-5-up" clip-path="url(#shape)">
+ <path d="M0 116L40 98L66 113L88 95L110 119L132 95L154 113L180 98L220 116" fill="none" stroke="url(#bronze)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 180Q110 214 200 180M20 201Q110 241 200 201M20 222Q110 268 200 222M20 154Q70 188 110 184Q150 188 200 154" fill="none" stroke="url(#bronze)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M41 135l22 17M39 148l17 13M179 135l-22 17M181 148l-17 13" fill="none" stroke="url(#oxblood)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 30l9 24-9 30-9-30Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 194l10 16-10 20-10-20Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Recruit: restrained, focused expression rather than a cartoon face. -->
-<g class="face-recruit" fill="#282722">
- <path d="M70 130l27 7-2 5-27-7ZM150 130l-27 7 2 5 27-7Z"/>
- <path d="M77 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M125 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M97 177q13 4 26 0" fill="none" stroke="#6f5143" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#5c4d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Eyes only: they stay clear of every plate. -->
+<g class="face-recruit">
+<g fill="#2a2721"><ellipse cx="87" cy="142" rx="5.5" ry="7"/><ellipse cx="133" cy="142" rx="5.5" ry="7"/></g>
+ <circle cx="89" cy="139" r="1.8" fill="#fff"/><circle cx="135" cy="139" r="1.8" fill="#fff"/>
 </g>
-<!-- Veteran: narrower eyes and a more deliberate, stern brow. -->
 <g class="face-veteran">
- <path d="M70 128l28 9-2 5-28-9ZM150 128l-28 9 2 5 28-9Z" fill="#282722"/>
- <path d="M77 144q10-5 18 0l-2 6q-8 4-16 0ZM125 144q10-5 18 0l-2 6q-8 4-16 0Z" fill="#292722"/>
- <path d="M98 178h24" stroke="#68483b" stroke-width="3" stroke-linecap="round"/>
- <path d="M110 164v7" stroke="#9a8063" stroke-width="2" opacity=".55"/>
+ <path d="M78 139L97 141Q95 150 87 150Q79 149 78 139ZM142 139L123 141Q125 150 133 150Q141 149 142 139Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Fighter: hard-set eyes, no smile. -->
 <g class="face-fighter">
- <path d="M68 126l31 11-3 6-30-11ZM152 126l-31 11 3 6 30-11Z" fill="#211f1d"/>
- <path d="M76 144q11-6 20 0l-3 7q-8 4-17 0ZM124 144q11-6 20 0l-3 7q-8 4-17 0Z" fill="#262321"/>
- <path d="M99 178l11-2 11 2" fill="none" stroke="#563b32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M74 134L99 143Q94 151 84 148Q77 145 74 134ZM146 134L121 143Q126 151 136 148Q143 145 146 134Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="144" r="1.7" fill="#fff"/><circle cx="133" cy="144" r="1.7" fill="#fff"/>
 </g>
-<!-- Warrior: close helmet brow and shadowed eye openings. -->
 <g class="face-warrior">
- <path d="M73 136l25 7-2 6-25-7ZM147 136l-25 7 2 6 25-7Z" fill="#211f1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#171b1d"/>
- <path d="M99 180h22" stroke="#51372f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M72 133L101 144Q95 152 84 149Q75 145 72 133ZM148 133L119 144Q125 152 136 149Q145 145 148 133Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#e8d9b5"/><circle cx="133" cy="145" r="1.7" fill="#e8d9b5"/>
 </g>
-<!-- Champion: composed, intimidating expression. -->
 <g class="face-champion">
- <path d="M72 135l27 7-2 6-27-7ZM148 135l-27 7 2 6 27-7Z" fill="#171b1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#101719"/>
- <path d="M98 180q12 3 24 0" fill="none" stroke="#49332d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M70 132L102 144Q95 153 83 150Q73 145 70 132ZM150 132L118 144Q125 153 137 150Q147 145 150 132Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#ffc865"/><circle cx="133" cy="145" r="1.7" fill="#ffc865"/>
 </g>
 
 </svg></div><h2>ARMOURED EGG</h2><p class="threshold">25 clicks</p><p class="description">Overlapping shell plates grow along its curves.</p></article>
@@ -384,93 +333,76 @@ a{color:#e8d9b5}
  <linearGradient id="oxblood" x1="0" y1="0" x2="0" y2="1">
   <stop stop-color="#873e37"/><stop offset="1" stop-color="#3e1d1d"/>
  </linearGradient>
+ <linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#d8c7a0"/><stop offset=".45" stop-color="#ab9671"/><stop offset="1" stop-color="#6c5a3d"/>
+ </linearGradient>
+ <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#a38d68"/><stop offset=".5" stop-color="#776347"/><stop offset="1" stop-color="#453723"/>
+ </linearGradient>
+ <clipPath id="shape"><path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"/></clipPath>
 </defs>
 <!-- A single egg silhouette is retained throughout the training ranks. -->
-<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"
- fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
-<path d="M79 31C54 72 43 121 44 166c1 39 14 66 38 82-30-10-47-38-47-81C35 112 55 54 79 31Z"
- fill="#fff" opacity=".24"/>
-<path d="M151 43c17 38 25 81 23 119-1 33-10 57-26 73" fill="none" stroke="#76674f" stroke-width="2" opacity=".18"/>
-<!-- Hardened shell: the shell itself thickens, with natural repair seams. -->
-<g class="level-1-up">
- <path d="M110 15C75 15 39 99 39 166c0 49 27 80 71 80s71-31 71-80C181 99 145 15 110 15Z" fill="none" stroke="#887653" stroke-width="5" opacity=".8"/>
- <path d="M56 94l10 12-8 12 9 9M164 91l-10 12 8 12-9 10M67 205l12-8 8 9" fill="none" stroke="#766447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M52 178q58 17 116 0" fill="none" stroke="#a18b65" stroke-width="2" opacity=".8"/>
- <path d="M48 116l8-8M165 190l9-8" stroke="#f0e4c8" stroke-width="2"/>
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
+<path d="M79 36C57 72 46 118 46 156C38 112 54 64 79 36Z" fill="#fff" opacity=".45"/>
+<!-- Hardened: thicker rim and fine mineral repair seams. -->
+<g class="level-1-up" clip-path="url(#shape)">
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#8a7652" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+ <path d="M140 36l-9 17 6 12-11 17 3 10M131 53l-12 5M126 82l12 6" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M36 186l17 7 4 13 15 6M53 193l8-9" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M184 178l-13 9 2 12-12 10" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Armoured shell: overlapping shell-grown plates follow the egg's natural curve. -->
-<g class="level-2-up">
- <path d="M47 126Q62 115 79 128L73 174Q57 181 43 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M173 126Q158 115 141 128L147 174Q163 181 177 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M52 137q12-5 22 2M168 137q-12-5-22 2" fill="none" stroke="#e9ddc2" stroke-width="2"/>
- <path d="M69 179Q110 163 151 179L142 224Q110 241 78 224Z" fill="#9b8968" stroke="#69583e" stroke-width="4"/>
- <path d="M79 185Q110 173 141 185L134 217Q110 231 86 217Z" fill="none" stroke="#d2c19a" stroke-width="2"/>
- <path d="M110 181l9 19-9 18-9-18Z" fill="#705c3e" stroke="#d0bd91" stroke-width="2"/>
- <path d="M91 228q19 8 38 0" fill="none" stroke="#e3d4b2" stroke-width="2"/>
+<!-- Armoured: overlapping plates grown along the lower curve. -->
+<g class="level-2-up" clip-path="url(#shape)">
+ <path d="M20 180Q110 214 200 180V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 184Q110 218 200 184" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 201Q110 241 200 201V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 205Q110 245 200 205" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 222Q110 268 200 222V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 226Q110 272 200 226" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
 </g>
-<!-- Fighter shell: deeper ridges and reinforced overlapping growth, flush to the egg. -->
-<g class="level-3-up">
- <path d="M43 145Q55 128 70 139L64 190Q50 193 39 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M177 145Q165 128 150 139L156 190Q170 193 181 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M48 151q10-6 18 0M172 151q-10-6-18 0" fill="none" stroke="#d7c59c" stroke-width="2"/>
- <path d="M67 183Q110 164 153 183L143 229Q110 247 77 229Z" fill="#7e6b4d" stroke="#51442f" stroke-width="4"/>
- <path d="M78 190Q110 177 142 190L135 221Q110 237 85 221Z" fill="none" stroke="#c8b58b" stroke-width="2"/>
- <path d="M110 184l13 21-13 25-13-25Z" fill="#594831" stroke="#d2bd8e" stroke-width="2"/>
- <path d="M110 191v31" stroke="#ead9b2" stroke-width="2"/>
+<!-- Fighter: a higher flank plate and a forehead keel. -->
+<g class="level-3-up" clip-path="url(#shape)">
+ <path d="M20 154Q70 188 110 184Q150 188 200 154V180Q110 214 20 180Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M32 166Q73 191 110 188Q147 191 188 166" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 18Q123 64 110 108Q97 64 110 18Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 26V98" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 184V258" fill="none" stroke="#3f3220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-
-<!-- Warrior shell: a raised crown ridge grown from the shell, not a separate helmet. -->
-<g class="level-4-up">
- <path d="M53 103Q61 43 110 20Q159 43 167 103Q145 88 110 91Q75 88 53 103Z" fill="#9b8967" stroke="#5f5039" stroke-width="4" stroke-linejoin="round"/>
- <path d="M64 91Q78 50 110 31Q142 50 156 91" fill="none" stroke="#d9c9a5" stroke-width="3"/>
- <path d="M110 29Q99 48 110 68Q121 48 110 29Z" fill="#765c3d" stroke="#e0cfaa" stroke-width="2"/>
- <path d="M58 98Q110 79 162 98" fill="none" stroke="#4f4433" stroke-width="4"/>
- <path d="M76 198l-8 20 20 12M144 198l8 20-20 12" fill="none" stroke="#645238" stroke-width="5" stroke-linecap="round"/>
+<!-- Warrior: the crown of the shell thickens into raised ridges. -->
+<g class="level-4-up" clip-path="url(#shape)">
+ <path d="M0 0H220V122L180 104L154 119L132 101L110 125L88 101L66 119L40 104L0 122Z" fill="url(#deep)" stroke="#3a2e1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 9Q123 54 110 105Q97 54 110 9Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 16Q73 48 66 101Q90 63 97 16ZM123 16Q147 48 154 101Q130 63 123 16Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 32Q48 66 40 98Q65 69 80 32ZM140 32Q172 66 180 98Q155 69 140 32Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Arena Champion shell: layered natural ridges and fine mineral inlay. -->
-<g class="level-5-up">
- <path d="M110 11Q126 20 139 15Q137 42 110 58Q83 42 81 15Q94 20 110 11Z" fill="#8c7047" stroke="#493a28" stroke-width="3" stroke-linejoin="round"/>
- <path d="M110 20Q119 31 110 44Q101 31 110 20Z" fill="#a34d3e" stroke="#e0c28b" stroke-width="2"/>
- <path d="M45 151Q57 133 73 145L66 195Q52 199 40 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M175 151Q163 133 147 145L154 195Q168 199 180 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M50 161l17 8M170 161l-17 8" stroke="#e1c58f" stroke-width="2"/>
- <path d="M72 188Q110 169 148 188L139 230Q110 248 81 230Z" fill="#756044" stroke="#453925" stroke-width="4"/>
- <path d="M83 194Q110 182 137 194L131 222Q110 237 89 222Z" fill="none" stroke="#d6b77c" stroke-width="3"/>
- <path d="M110 190l10 16-10 18-10-18Z" fill="#a34d3e" stroke="#e4ca98" stroke-width="2"/>
- <path d="M110 197v19M92 231q18 8 36 0" fill="none" stroke="#e3c68e" stroke-width="3"/>
- <path d="M54 111l9-10M166 111l-9-10M58 205l10-7M162 205l-10-7" fill="none" stroke="#e0c28b" stroke-width="2"/>
+<!-- Champion: bronze inlay and deep red markings. -->
+<g class="level-5-up" clip-path="url(#shape)">
+ <path d="M0 116L40 98L66 113L88 95L110 119L132 95L154 113L180 98L220 116" fill="none" stroke="url(#bronze)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 180Q110 214 200 180M20 201Q110 241 200 201M20 222Q110 268 200 222M20 154Q70 188 110 184Q150 188 200 154" fill="none" stroke="url(#bronze)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M41 135l22 17M39 148l17 13M179 135l-22 17M181 148l-17 13" fill="none" stroke="url(#oxblood)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 30l9 24-9 30-9-30Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 194l10 16-10 20-10-20Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Recruit: restrained, focused expression rather than a cartoon face. -->
-<g class="face-recruit" fill="#282722">
- <path d="M70 130l27 7-2 5-27-7ZM150 130l-27 7 2 5 27-7Z"/>
- <path d="M77 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M125 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M97 177q13 4 26 0" fill="none" stroke="#6f5143" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#5c4d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Eyes only: they stay clear of every plate. -->
+<g class="face-recruit">
+<g fill="#2a2721"><ellipse cx="87" cy="142" rx="5.5" ry="7"/><ellipse cx="133" cy="142" rx="5.5" ry="7"/></g>
+ <circle cx="89" cy="139" r="1.8" fill="#fff"/><circle cx="135" cy="139" r="1.8" fill="#fff"/>
 </g>
-<!-- Veteran: narrower eyes and a more deliberate, stern brow. -->
 <g class="face-veteran">
- <path d="M70 128l28 9-2 5-28-9ZM150 128l-28 9 2 5 28-9Z" fill="#282722"/>
- <path d="M77 144q10-5 18 0l-2 6q-8 4-16 0ZM125 144q10-5 18 0l-2 6q-8 4-16 0Z" fill="#292722"/>
- <path d="M98 178h24" stroke="#68483b" stroke-width="3" stroke-linecap="round"/>
- <path d="M110 164v7" stroke="#9a8063" stroke-width="2" opacity=".55"/>
+ <path d="M78 139L97 141Q95 150 87 150Q79 149 78 139ZM142 139L123 141Q125 150 133 150Q141 149 142 139Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Fighter: hard-set eyes, no smile. -->
 <g class="face-fighter">
- <path d="M68 126l31 11-3 6-30-11ZM152 126l-31 11 3 6 30-11Z" fill="#211f1d"/>
- <path d="M76 144q11-6 20 0l-3 7q-8 4-17 0ZM124 144q11-6 20 0l-3 7q-8 4-17 0Z" fill="#262321"/>
- <path d="M99 178l11-2 11 2" fill="none" stroke="#563b32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M74 134L99 143Q94 151 84 148Q77 145 74 134ZM146 134L121 143Q126 151 136 148Q143 145 146 134Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="144" r="1.7" fill="#fff"/><circle cx="133" cy="144" r="1.7" fill="#fff"/>
 </g>
-<!-- Warrior: close helmet brow and shadowed eye openings. -->
 <g class="face-warrior">
- <path d="M73 136l25 7-2 6-25-7ZM147 136l-25 7 2 6 25-7Z" fill="#211f1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#171b1d"/>
- <path d="M99 180h22" stroke="#51372f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M72 133L101 144Q95 152 84 149Q75 145 72 133ZM148 133L119 144Q125 152 136 149Q145 145 148 133Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#e8d9b5"/><circle cx="133" cy="145" r="1.7" fill="#e8d9b5"/>
 </g>
-<!-- Champion: composed, intimidating expression. -->
 <g class="face-champion">
- <path d="M72 135l27 7-2 6-27-7ZM148 135l-27 7 2 6 27-7Z" fill="#171b1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#101719"/>
- <path d="M98 180q12 3 24 0" fill="none" stroke="#49332d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M70 132L102 144Q95 153 83 150Q73 145 70 132ZM150 132L118 144Q125 153 137 150Q147 145 150 132Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#ffc865"/><circle cx="133" cy="145" r="1.7" fill="#ffc865"/>
 </g>
 
 </svg></div><h2>FIGHTER EGG</h2><p class="threshold">50 clicks</p><p class="description">Deeper ridges and reinforced shell growth.</p></article>
@@ -493,93 +425,76 @@ a{color:#e8d9b5}
  <linearGradient id="oxblood" x1="0" y1="0" x2="0" y2="1">
   <stop stop-color="#873e37"/><stop offset="1" stop-color="#3e1d1d"/>
  </linearGradient>
+ <linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#d8c7a0"/><stop offset=".45" stop-color="#ab9671"/><stop offset="1" stop-color="#6c5a3d"/>
+ </linearGradient>
+ <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#a38d68"/><stop offset=".5" stop-color="#776347"/><stop offset="1" stop-color="#453723"/>
+ </linearGradient>
+ <clipPath id="shape"><path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"/></clipPath>
 </defs>
 <!-- A single egg silhouette is retained throughout the training ranks. -->
-<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"
- fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
-<path d="M79 31C54 72 43 121 44 166c1 39 14 66 38 82-30-10-47-38-47-81C35 112 55 54 79 31Z"
- fill="#fff" opacity=".24"/>
-<path d="M151 43c17 38 25 81 23 119-1 33-10 57-26 73" fill="none" stroke="#76674f" stroke-width="2" opacity=".18"/>
-<!-- Hardened shell: the shell itself thickens, with natural repair seams. -->
-<g class="level-1-up">
- <path d="M110 15C75 15 39 99 39 166c0 49 27 80 71 80s71-31 71-80C181 99 145 15 110 15Z" fill="none" stroke="#887653" stroke-width="5" opacity=".8"/>
- <path d="M56 94l10 12-8 12 9 9M164 91l-10 12 8 12-9 10M67 205l12-8 8 9" fill="none" stroke="#766447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M52 178q58 17 116 0" fill="none" stroke="#a18b65" stroke-width="2" opacity=".8"/>
- <path d="M48 116l8-8M165 190l9-8" stroke="#f0e4c8" stroke-width="2"/>
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
+<path d="M79 36C57 72 46 118 46 156C38 112 54 64 79 36Z" fill="#fff" opacity=".45"/>
+<!-- Hardened: thicker rim and fine mineral repair seams. -->
+<g class="level-1-up" clip-path="url(#shape)">
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#8a7652" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+ <path d="M140 36l-9 17 6 12-11 17 3 10M131 53l-12 5M126 82l12 6" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M36 186l17 7 4 13 15 6M53 193l8-9" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M184 178l-13 9 2 12-12 10" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Armoured shell: overlapping shell-grown plates follow the egg's natural curve. -->
-<g class="level-2-up">
- <path d="M47 126Q62 115 79 128L73 174Q57 181 43 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M173 126Q158 115 141 128L147 174Q163 181 177 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M52 137q12-5 22 2M168 137q-12-5-22 2" fill="none" stroke="#e9ddc2" stroke-width="2"/>
- <path d="M69 179Q110 163 151 179L142 224Q110 241 78 224Z" fill="#9b8968" stroke="#69583e" stroke-width="4"/>
- <path d="M79 185Q110 173 141 185L134 217Q110 231 86 217Z" fill="none" stroke="#d2c19a" stroke-width="2"/>
- <path d="M110 181l9 19-9 18-9-18Z" fill="#705c3e" stroke="#d0bd91" stroke-width="2"/>
- <path d="M91 228q19 8 38 0" fill="none" stroke="#e3d4b2" stroke-width="2"/>
+<!-- Armoured: overlapping plates grown along the lower curve. -->
+<g class="level-2-up" clip-path="url(#shape)">
+ <path d="M20 180Q110 214 200 180V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 184Q110 218 200 184" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 201Q110 241 200 201V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 205Q110 245 200 205" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 222Q110 268 200 222V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 226Q110 272 200 226" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
 </g>
-<!-- Fighter shell: deeper ridges and reinforced overlapping growth, flush to the egg. -->
-<g class="level-3-up">
- <path d="M43 145Q55 128 70 139L64 190Q50 193 39 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M177 145Q165 128 150 139L156 190Q170 193 181 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M48 151q10-6 18 0M172 151q-10-6-18 0" fill="none" stroke="#d7c59c" stroke-width="2"/>
- <path d="M67 183Q110 164 153 183L143 229Q110 247 77 229Z" fill="#7e6b4d" stroke="#51442f" stroke-width="4"/>
- <path d="M78 190Q110 177 142 190L135 221Q110 237 85 221Z" fill="none" stroke="#c8b58b" stroke-width="2"/>
- <path d="M110 184l13 21-13 25-13-25Z" fill="#594831" stroke="#d2bd8e" stroke-width="2"/>
- <path d="M110 191v31" stroke="#ead9b2" stroke-width="2"/>
+<!-- Fighter: a higher flank plate and a forehead keel. -->
+<g class="level-3-up" clip-path="url(#shape)">
+ <path d="M20 154Q70 188 110 184Q150 188 200 154V180Q110 214 20 180Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M32 166Q73 191 110 188Q147 191 188 166" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 18Q123 64 110 108Q97 64 110 18Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 26V98" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 184V258" fill="none" stroke="#3f3220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-
-<!-- Warrior shell: a raised crown ridge grown from the shell, not a separate helmet. -->
-<g class="level-4-up">
- <path d="M53 103Q61 43 110 20Q159 43 167 103Q145 88 110 91Q75 88 53 103Z" fill="#9b8967" stroke="#5f5039" stroke-width="4" stroke-linejoin="round"/>
- <path d="M64 91Q78 50 110 31Q142 50 156 91" fill="none" stroke="#d9c9a5" stroke-width="3"/>
- <path d="M110 29Q99 48 110 68Q121 48 110 29Z" fill="#765c3d" stroke="#e0cfaa" stroke-width="2"/>
- <path d="M58 98Q110 79 162 98" fill="none" stroke="#4f4433" stroke-width="4"/>
- <path d="M76 198l-8 20 20 12M144 198l8 20-20 12" fill="none" stroke="#645238" stroke-width="5" stroke-linecap="round"/>
+<!-- Warrior: the crown of the shell thickens into raised ridges. -->
+<g class="level-4-up" clip-path="url(#shape)">
+ <path d="M0 0H220V122L180 104L154 119L132 101L110 125L88 101L66 119L40 104L0 122Z" fill="url(#deep)" stroke="#3a2e1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 9Q123 54 110 105Q97 54 110 9Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 16Q73 48 66 101Q90 63 97 16ZM123 16Q147 48 154 101Q130 63 123 16Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 32Q48 66 40 98Q65 69 80 32ZM140 32Q172 66 180 98Q155 69 140 32Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Arena Champion shell: layered natural ridges and fine mineral inlay. -->
-<g class="level-5-up">
- <path d="M110 11Q126 20 139 15Q137 42 110 58Q83 42 81 15Q94 20 110 11Z" fill="#8c7047" stroke="#493a28" stroke-width="3" stroke-linejoin="round"/>
- <path d="M110 20Q119 31 110 44Q101 31 110 20Z" fill="#a34d3e" stroke="#e0c28b" stroke-width="2"/>
- <path d="M45 151Q57 133 73 145L66 195Q52 199 40 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M175 151Q163 133 147 145L154 195Q168 199 180 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M50 161l17 8M170 161l-17 8" stroke="#e1c58f" stroke-width="2"/>
- <path d="M72 188Q110 169 148 188L139 230Q110 248 81 230Z" fill="#756044" stroke="#453925" stroke-width="4"/>
- <path d="M83 194Q110 182 137 194L131 222Q110 237 89 222Z" fill="none" stroke="#d6b77c" stroke-width="3"/>
- <path d="M110 190l10 16-10 18-10-18Z" fill="#a34d3e" stroke="#e4ca98" stroke-width="2"/>
- <path d="M110 197v19M92 231q18 8 36 0" fill="none" stroke="#e3c68e" stroke-width="3"/>
- <path d="M54 111l9-10M166 111l-9-10M58 205l10-7M162 205l-10-7" fill="none" stroke="#e0c28b" stroke-width="2"/>
+<!-- Champion: bronze inlay and deep red markings. -->
+<g class="level-5-up" clip-path="url(#shape)">
+ <path d="M0 116L40 98L66 113L88 95L110 119L132 95L154 113L180 98L220 116" fill="none" stroke="url(#bronze)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 180Q110 214 200 180M20 201Q110 241 200 201M20 222Q110 268 200 222M20 154Q70 188 110 184Q150 188 200 154" fill="none" stroke="url(#bronze)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M41 135l22 17M39 148l17 13M179 135l-22 17M181 148l-17 13" fill="none" stroke="url(#oxblood)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 30l9 24-9 30-9-30Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 194l10 16-10 20-10-20Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Recruit: restrained, focused expression rather than a cartoon face. -->
-<g class="face-recruit" fill="#282722">
- <path d="M70 130l27 7-2 5-27-7ZM150 130l-27 7 2 5 27-7Z"/>
- <path d="M77 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M125 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M97 177q13 4 26 0" fill="none" stroke="#6f5143" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#5c4d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Eyes only: they stay clear of every plate. -->
+<g class="face-recruit">
+<g fill="#2a2721"><ellipse cx="87" cy="142" rx="5.5" ry="7"/><ellipse cx="133" cy="142" rx="5.5" ry="7"/></g>
+ <circle cx="89" cy="139" r="1.8" fill="#fff"/><circle cx="135" cy="139" r="1.8" fill="#fff"/>
 </g>
-<!-- Veteran: narrower eyes and a more deliberate, stern brow. -->
 <g class="face-veteran">
- <path d="M70 128l28 9-2 5-28-9ZM150 128l-28 9 2 5 28-9Z" fill="#282722"/>
- <path d="M77 144q10-5 18 0l-2 6q-8 4-16 0ZM125 144q10-5 18 0l-2 6q-8 4-16 0Z" fill="#292722"/>
- <path d="M98 178h24" stroke="#68483b" stroke-width="3" stroke-linecap="round"/>
- <path d="M110 164v7" stroke="#9a8063" stroke-width="2" opacity=".55"/>
+ <path d="M78 139L97 141Q95 150 87 150Q79 149 78 139ZM142 139L123 141Q125 150 133 150Q141 149 142 139Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Fighter: hard-set eyes, no smile. -->
 <g class="face-fighter">
- <path d="M68 126l31 11-3 6-30-11ZM152 126l-31 11 3 6 30-11Z" fill="#211f1d"/>
- <path d="M76 144q11-6 20 0l-3 7q-8 4-17 0ZM124 144q11-6 20 0l-3 7q-8 4-17 0Z" fill="#262321"/>
- <path d="M99 178l11-2 11 2" fill="none" stroke="#563b32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M74 134L99 143Q94 151 84 148Q77 145 74 134ZM146 134L121 143Q126 151 136 148Q143 145 146 134Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="144" r="1.7" fill="#fff"/><circle cx="133" cy="144" r="1.7" fill="#fff"/>
 </g>
-<!-- Warrior: close helmet brow and shadowed eye openings. -->
 <g class="face-warrior">
- <path d="M73 136l25 7-2 6-25-7ZM147 136l-25 7 2 6 25-7Z" fill="#211f1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#171b1d"/>
- <path d="M99 180h22" stroke="#51372f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M72 133L101 144Q95 152 84 149Q75 145 72 133ZM148 133L119 144Q125 152 136 149Q145 145 148 133Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#e8d9b5"/><circle cx="133" cy="145" r="1.7" fill="#e8d9b5"/>
 </g>
-<!-- Champion: composed, intimidating expression. -->
 <g class="face-champion">
- <path d="M72 135l27 7-2 6-27-7ZM148 135l-27 7 2 6 27-7Z" fill="#171b1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#101719"/>
- <path d="M98 180q12 3 24 0" fill="none" stroke="#49332d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M70 132L102 144Q95 153 83 150Q73 145 70 132ZM150 132L118 144Q125 153 137 150Q147 145 150 132Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#ffc865"/><circle cx="133" cy="145" r="1.7" fill="#ffc865"/>
 </g>
 
 </svg></div><h2>WARRIOR EGG</h2><p class="threshold">100 clicks</p><p class="description">A raised crown ridge grown from the shell.</p></article>
@@ -602,93 +517,76 @@ a{color:#e8d9b5}
  <linearGradient id="oxblood" x1="0" y1="0" x2="0" y2="1">
   <stop stop-color="#873e37"/><stop offset="1" stop-color="#3e1d1d"/>
  </linearGradient>
+ <linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#d8c7a0"/><stop offset=".45" stop-color="#ab9671"/><stop offset="1" stop-color="#6c5a3d"/>
+ </linearGradient>
+ <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="190" y2="0">
+  <stop offset="0" stop-color="#a38d68"/><stop offset=".5" stop-color="#776347"/><stop offset="1" stop-color="#453723"/>
+ </linearGradient>
+ <clipPath id="shape"><path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"/></clipPath>
 </defs>
 <!-- A single egg silhouette is retained throughout the training ranks. -->
-<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z"
- fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
-<path d="M79 31C54 72 43 121 44 166c1 39 14 66 38 82-30-10-47-38-47-81C35 112 55 54 79 31Z"
- fill="#fff" opacity=".24"/>
-<path d="M151 43c17 38 25 81 23 119-1 33-10 57-26 73" fill="none" stroke="#76674f" stroke-width="2" opacity=".18"/>
-<!-- Hardened shell: the shell itself thickens, with natural repair seams. -->
-<g class="level-1-up">
- <path d="M110 15C75 15 39 99 39 166c0 49 27 80 71 80s71-31 71-80C181 99 145 15 110 15Z" fill="none" stroke="#887653" stroke-width="5" opacity=".8"/>
- <path d="M56 94l10 12-8 12 9 9M164 91l-10 12 8 12-9 10M67 205l12-8 8 9" fill="none" stroke="#766447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M52 178q58 17 116 0" fill="none" stroke="#a18b65" stroke-width="2" opacity=".8"/>
- <path d="M48 116l8-8M165 190l9-8" stroke="#f0e4c8" stroke-width="2"/>
+<path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="url(#shell)" stroke="#8c7b60" stroke-width="2.5"/>
+<path d="M79 36C57 72 46 118 46 156C38 112 54 64 79 36Z" fill="#fff" opacity=".45"/>
+<!-- Hardened: thicker rim and fine mineral repair seams. -->
+<g class="level-1-up" clip-path="url(#shape)">
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#8a7652" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+ <path d="M140 36l-9 17 6 12-11 17 3 10M131 53l-12 5M126 82l12 6" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M36 186l17 7 4 13 15 6M53 193l8-9" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M184 178l-13 9 2 12-12 10" fill="none" stroke="#6d5a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Armoured shell: overlapping shell-grown plates follow the egg's natural curve. -->
-<g class="level-2-up">
- <path d="M47 126Q62 115 79 128L73 174Q57 181 43 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M173 126Q158 115 141 128L147 174Q163 181 177 162Z" fill="#b9a783" fill-opacity=".8" stroke="#796747" stroke-width="3"/>
- <path d="M52 137q12-5 22 2M168 137q-12-5-22 2" fill="none" stroke="#e9ddc2" stroke-width="2"/>
- <path d="M69 179Q110 163 151 179L142 224Q110 241 78 224Z" fill="#9b8968" stroke="#69583e" stroke-width="4"/>
- <path d="M79 185Q110 173 141 185L134 217Q110 231 86 217Z" fill="none" stroke="#d2c19a" stroke-width="2"/>
- <path d="M110 181l9 19-9 18-9-18Z" fill="#705c3e" stroke="#d0bd91" stroke-width="2"/>
- <path d="M91 228q19 8 38 0" fill="none" stroke="#e3d4b2" stroke-width="2"/>
+<!-- Armoured: overlapping plates grown along the lower curve. -->
+<g class="level-2-up" clip-path="url(#shape)">
+ <path d="M20 180Q110 214 200 180V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 184Q110 218 200 184" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 201Q110 241 200 201V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 205Q110 245 200 205" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M20 222Q110 268 200 222V280H20Z" fill="url(#plate)" stroke="#4f4028" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 226Q110 272 200 226" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
 </g>
-<!-- Fighter shell: deeper ridges and reinforced overlapping growth, flush to the egg. -->
-<g class="level-3-up">
- <path d="M43 145Q55 128 70 139L64 190Q50 193 39 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M177 145Q165 128 150 139L156 190Q170 193 181 174Z" fill="#8f7b59" stroke="#5f5039" stroke-width="3"/>
- <path d="M48 151q10-6 18 0M172 151q-10-6-18 0" fill="none" stroke="#d7c59c" stroke-width="2"/>
- <path d="M67 183Q110 164 153 183L143 229Q110 247 77 229Z" fill="#7e6b4d" stroke="#51442f" stroke-width="4"/>
- <path d="M78 190Q110 177 142 190L135 221Q110 237 85 221Z" fill="none" stroke="#c8b58b" stroke-width="2"/>
- <path d="M110 184l13 21-13 25-13-25Z" fill="#594831" stroke="#d2bd8e" stroke-width="2"/>
- <path d="M110 191v31" stroke="#ead9b2" stroke-width="2"/>
+<!-- Fighter: a higher flank plate and a forehead keel. -->
+<g class="level-3-up" clip-path="url(#shape)">
+ <path d="M20 154Q70 188 110 184Q150 188 200 154V180Q110 214 20 180Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M32 166Q73 191 110 188Q147 191 188 166" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 18Q123 64 110 108Q97 64 110 18Z" fill="url(#deep)" stroke="#3f3220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 26V98" fill="none" stroke="#eadbb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+ <path d="M110 184V258" fill="none" stroke="#3f3220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-
-<!-- Warrior shell: a raised crown ridge grown from the shell, not a separate helmet. -->
-<g class="level-4-up">
- <path d="M53 103Q61 43 110 20Q159 43 167 103Q145 88 110 91Q75 88 53 103Z" fill="#9b8967" stroke="#5f5039" stroke-width="4" stroke-linejoin="round"/>
- <path d="M64 91Q78 50 110 31Q142 50 156 91" fill="none" stroke="#d9c9a5" stroke-width="3"/>
- <path d="M110 29Q99 48 110 68Q121 48 110 29Z" fill="#765c3d" stroke="#e0cfaa" stroke-width="2"/>
- <path d="M58 98Q110 79 162 98" fill="none" stroke="#4f4433" stroke-width="4"/>
- <path d="M76 198l-8 20 20 12M144 198l8 20-20 12" fill="none" stroke="#645238" stroke-width="5" stroke-linecap="round"/>
+<!-- Warrior: the crown of the shell thickens into raised ridges. -->
+<g class="level-4-up" clip-path="url(#shape)">
+ <path d="M0 0H220V122L180 104L154 119L132 101L110 125L88 101L66 119L40 104L0 122Z" fill="url(#deep)" stroke="#3a2e1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 9Q123 54 110 105Q97 54 110 9Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 16Q73 48 66 101Q90 63 97 16ZM123 16Q147 48 154 101Q130 63 123 16Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 32Q48 66 40 98Q65 69 80 32ZM140 32Q172 66 180 98Q155 69 140 32Z" fill="url(#plate)" stroke="#3a2e1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Arena Champion shell: layered natural ridges and fine mineral inlay. -->
-<g class="level-5-up">
- <path d="M110 11Q126 20 139 15Q137 42 110 58Q83 42 81 15Q94 20 110 11Z" fill="#8c7047" stroke="#493a28" stroke-width="3" stroke-linejoin="round"/>
- <path d="M110 20Q119 31 110 44Q101 31 110 20Z" fill="#a34d3e" stroke="#e0c28b" stroke-width="2"/>
- <path d="M45 151Q57 133 73 145L66 195Q52 199 40 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M175 151Q163 133 147 145L154 195Q168 199 180 180Z" fill="#92784f" stroke="#4e402d" stroke-width="3"/>
- <path d="M50 161l17 8M170 161l-17 8" stroke="#e1c58f" stroke-width="2"/>
- <path d="M72 188Q110 169 148 188L139 230Q110 248 81 230Z" fill="#756044" stroke="#453925" stroke-width="4"/>
- <path d="M83 194Q110 182 137 194L131 222Q110 237 89 222Z" fill="none" stroke="#d6b77c" stroke-width="3"/>
- <path d="M110 190l10 16-10 18-10-18Z" fill="#a34d3e" stroke="#e4ca98" stroke-width="2"/>
- <path d="M110 197v19M92 231q18 8 36 0" fill="none" stroke="#e3c68e" stroke-width="3"/>
- <path d="M54 111l9-10M166 111l-9-10M58 205l10-7M162 205l-10-7" fill="none" stroke="#e0c28b" stroke-width="2"/>
+<!-- Champion: bronze inlay and deep red markings. -->
+<g class="level-5-up" clip-path="url(#shape)">
+ <path d="M0 116L40 98L66 113L88 95L110 119L132 95L154 113L180 98L220 116" fill="none" stroke="url(#bronze)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 180Q110 214 200 180M20 201Q110 241 200 201M20 222Q110 268 200 222M20 154Q70 188 110 184Q150 188 200 154" fill="none" stroke="url(#bronze)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M41 135l22 17M39 148l17 13M179 135l-22 17M181 148l-17 13" fill="none" stroke="url(#oxblood)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 30l9 24-9 30-9-30Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M110 194l10 16-10 20-10-20Z" fill="url(#oxblood)" stroke="url(#bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Recruit: restrained, focused expression rather than a cartoon face. -->
-<g class="face-recruit" fill="#282722">
- <path d="M70 130l27 7-2 5-27-7ZM150 130l-27 7 2 5 27-7Z"/>
- <path d="M77 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M125 143q10-5 18 0l-2 7q-8 4-16 0Z"/>
- <path d="M97 177q13 4 26 0" fill="none" stroke="#6f5143" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M110 9C69 9 29 96 29 166c0 59 33 94 81 94s81-35 81-94C191 96 151 9 110 9Z" fill="none" stroke="#5c4d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Eyes only: they stay clear of every plate. -->
+<g class="face-recruit">
+<g fill="#2a2721"><ellipse cx="87" cy="142" rx="5.5" ry="7"/><ellipse cx="133" cy="142" rx="5.5" ry="7"/></g>
+ <circle cx="89" cy="139" r="1.8" fill="#fff"/><circle cx="135" cy="139" r="1.8" fill="#fff"/>
 </g>
-<!-- Veteran: narrower eyes and a more deliberate, stern brow. -->
 <g class="face-veteran">
- <path d="M70 128l28 9-2 5-28-9ZM150 128l-28 9 2 5 28-9Z" fill="#282722"/>
- <path d="M77 144q10-5 18 0l-2 6q-8 4-16 0ZM125 144q10-5 18 0l-2 6q-8 4-16 0Z" fill="#292722"/>
- <path d="M98 178h24" stroke="#68483b" stroke-width="3" stroke-linecap="round"/>
- <path d="M110 164v7" stroke="#9a8063" stroke-width="2" opacity=".55"/>
+ <path d="M78 139L97 141Q95 150 87 150Q79 149 78 139ZM142 139L123 141Q125 150 133 150Q141 149 142 139Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Fighter: hard-set eyes, no smile. -->
 <g class="face-fighter">
- <path d="M68 126l31 11-3 6-30-11ZM152 126l-31 11 3 6 30-11Z" fill="#211f1d"/>
- <path d="M76 144q11-6 20 0l-3 7q-8 4-17 0ZM124 144q11-6 20 0l-3 7q-8 4-17 0Z" fill="#262321"/>
- <path d="M99 178l11-2 11 2" fill="none" stroke="#563b32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M74 134L99 143Q94 151 84 148Q77 145 74 134ZM146 134L121 143Q126 151 136 148Q143 145 146 134Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="144" r="1.7" fill="#fff"/><circle cx="133" cy="144" r="1.7" fill="#fff"/>
 </g>
-<!-- Warrior: close helmet brow and shadowed eye openings. -->
 <g class="face-warrior">
- <path d="M73 136l25 7-2 6-25-7ZM147 136l-25 7 2 6 25-7Z" fill="#211f1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#171b1d"/>
- <path d="M99 180h22" stroke="#51372f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M72 133L101 144Q95 152 84 149Q75 145 72 133ZM148 133L119 144Q125 152 136 149Q145 145 148 133Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#e8d9b5"/><circle cx="133" cy="145" r="1.7" fill="#e8d9b5"/>
 </g>
-<!-- Champion: composed, intimidating expression. -->
 <g class="face-champion">
- <path d="M72 135l27 7-2 6-27-7ZM148 135l-27 7 2 6 27-7Z" fill="#171b1d"/>
- <path d="M79 148q9-5 16 0l-2 6q-7 3-14 0ZM125 148q9-5 16 0l-2 6q-7 3-14 0Z" fill="#101719"/>
- <path d="M98 180q12 3 24 0" fill="none" stroke="#49332d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M70 132L102 144Q95 153 83 150Q73 145 70 132ZM150 132L118 144Q125 153 137 150Q147 145 150 132Z" fill="#1d1a16" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="87" cy="145" r="1.7" fill="#ffc865"/><circle cx="133" cy="145" r="1.7" fill="#ffc865"/>
 </g>
 
 </svg></div><h2>ARENA CHAMPION</h2><p class="threshold">200 clicks</p><p class="description">Champion shell with fine mineral inlay and layered ridges.</p></article></main>
